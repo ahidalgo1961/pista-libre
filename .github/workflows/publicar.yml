@@ -1,0 +1,42 @@
+name: Publicar la web y la APK
+# Lo empuja el repositorio del código (privado) con la web ya construida en site/.
+# Aquí solo se publica: GitHub Pages con site/, y la APK como versión «app» para que
+# https://github.com/ahidalgo1961/pista-libre/releases/latest/download/pista-libre.apk lleve siempre a la última.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: APK como versión de GitHub (solo si ha cambiado)
+        if: hashFiles('site/pista-libre.apk') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd site
+          gh release view app >/dev/null 2>&1 || gh release create app --target main --latest \
+            --title "App para Android" --notes "Última APK de Pista Libre. Se instala encima de la anterior (se conservan rutas y favoritos)."
+          publicada=$(gh release download app -p apk-version.json -O - 2>/dev/null || true)
+          if [ "$publicada" = "$(cat apk-version.json 2>/dev/null)" ] && [ -n "$publicada" ]; then echo "La APK publicada ya es esta: $publicada"; exit 0; fi
+          cp pista-libre.apk campos-de-vuelo.apk   # nombre antiguo, para los enlaces que ya circulan
+          gh release upload app pista-libre.apk campos-de-vuelo.apk apk-version.json --clobber
+          echo "APK publicada: $(cat apk-version.json)"

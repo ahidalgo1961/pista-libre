@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso · Pista Libre</title>
+<meta name="theme-color" content="#14386e">
+<link rel="icon" href="icon.svg">
+<style>
+  :root{--blue:#14386e;--ink:#1f2937;--mute:#475569;--line:#e2e8f0;--soft:#f1f5f9;--pink:#d6007e;--red:#b91c1c}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--blue);color:#fff}
+  header h1{font-size:18px;margin:0;flex:1}
+  header a{color:#fff;border:2px solid #fff;border-radius:8px;padding:6px 12px;text-decoration:none;font-weight:600;white-space:nowrap}
+  main{max-width:860px;margin:0 auto;padding:16px 18px 60px}
+  h2{font-size:22px;color:var(--blue);margin:36px 0 8px;padding-top:6px;border-top:2px solid var(--line)}
+  h3{font-size:17px;margin:22px 0 6px}
+  p,li{max-width:72ch}
+  ul,ol{padding-left:22px}
+  li{margin:4px 0}
+  .warn{background:#fef2f2;border:1px solid #fecaca;border-left:5px solid var(--red);padding:10px 14px;border-radius:8px}
+  .tip{background:#f0f9ff;border:1px solid #bae6fd;border-left:5px solid #0284c7;padding:10px 14px;border-radius:8px}
+  nav.toc{background:var(--soft);border-radius:10px;padding:10px 16px}
+  nav.toc ol{columns:2;column-gap:28px;margin:6px 0}
+  @media(max-width:640px){nav.toc ol{columns:1}}
+  nav.toc a{color:var(--blue)}
+  kbd,.b{display:inline-block;border:1.5px solid #94a3b8;border-radius:6px;padding:0 6px;font:600 14px/1.5 inherit;background:#fff;white-space:nowrap}
+  .b.or{border-color:#c2410c;color:#c2410c}.b.pk{border-color:var(--pink);color:#9d174d}.b.dk{background:#334155;color:#fff;border-color:#334155}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  dt{font-weight:700;margin-top:10px}
+  dd{margin:2px 0 0 0;color:var(--mute)}
+  .top{font-size:14px}
+  footer{max-width:860px;margin:0 auto;padding:0 18px 40px;color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Manual de uso</h1><a href="novedades.html">Novedades</a><a href="./">Volver a la app</a></header>
+<main>
+
+<p><b>Pista Libre</b> es un mapa de aeródromos, aeródromos de ultraligeros y campos de vuelo de España,
+Portugal y Francia pensado para la aviación ligera y ULM: datos de cada campo, meteorología, espacios aéreos, NOTAM, presencia de buitres
+y un planificador de rutas VFR con perfil vertical, viento por tramo y exportación a SkyDemon, Garmin y ForeFlight.</p>
+
+<p class="warn"><b>Importante:</b> es una ayuda para preparar el vuelo, <b>no apta para la navegación</b>. Los datos vienen
+de fuentes abiertas y pueden estar incompletos o desfasados. Antes de volar confirma siempre con el aeródromo, el AIP de
+ENAIRE (o de NAV Portugal o el SIA francés), el PIB de NOTAM oficial y la meteorología de AEMET (o del IPMA o Météo-France).</p>
+
+<p class="tip"><b>Novedades:</b> en <a href="novedades.html">Novedades</a> tienes todas las versiones de la app con lo que trae cada una.
+Tu versión sale siempre a la vista (por ejemplo «v2.5»): junto al nombre de la app, y en el teléfono en la esquina del mapa y al lado de «Simulador». También está en ☰ Menú → Novedades, y cuando la app se actualiza te avisa con un enlace a las novedades.</p>
+
+<nav class="toc" aria-label="Índice"><b>Índice</b>
+<ol>
+  <li><a href="#instalar">Abrir e instalar la app</a></li>
+  <li><a href="#pantalla">La pantalla principal</a></li>
+  <li><a href="#buscar">Buscar, ordenar y filtrar</a></li>
+  <li><a href="#ficha">La ficha de un campo</a></li>
+  <li><a href="#meteo">METAR y TAF explicados</a></li>
+  <li><a href="#buitres">Buitres</a></li>
+  <li><a href="#espacios">Espacios aéreos, rutas y puntos VFR</a></li>
+  <li><a href="#ruta">Planificar una ruta</a></li>
+  <li><a href="#tramos">Lo que se ve en cada tramo</a></li>
+  <li><a href="#perfil">El perfil vertical</a></li>
+  <li><a href="#notam">NOTAM de la ruta</a></li>
+  <li><a href="#exportar">Copiar y exportar la ruta</a></li>
+  <li><a href="#gps">Modo vuelo (GPS)</a> · <a href="#simulador">simulador</a> · <a href="#relojes">relojes y PFD</a> · <a href="#vista3d">vista 3D</a> · <a href="#turbulencia">turbulencia</a> · <a href="#vuelos">vuelos grabados</a> · <a href="#alternos">alternativos</a> · <a href="#angel">👼 ángel de la guarda (IA)</a> · <a href="#radio">📻 radio</a></li>
+  <li><a href="#trafico">Tráfico en vivo y avisos de tráfico cercano</a></li>
+  <li><a href="#corregir">Corregir datos o añadir un campo</a></li>
+  <li><a href="#datos">De dónde salen los datos</a></li>
+  <li><a href="#problemas">Problemas frecuentes</a></li>
+  <li><a href="#glosario">Glosario</a></li>
+</ol></nav>
+
+<h2 id="instalar">1. Abrir e instalar la app</h2>
+<h3>En el navegador (ordenador, tableta o móvil)</h3>
+<p>Abre <a href="https://ahidalgo1961.github.io/pista-libre/">ahidalgo1961.github.io/pista-libre</a>. Funciona en cualquier
+navegador moderno. En el móvil puedes «instalarla» como una app: en Chrome, menú <kbd>⋮</kbd> → <i>Añadir a pantalla de inicio</i>;
+en Safari (iPhone), botón <i>Compartir</i> → <i>Añadir a pantalla de inicio</i>. Una vez abierta, guarda la app y los datos
+de los campos para que funcione también sin conexión (lo que se descarga al momento, como METAR, NOTAM o viento, necesita internet).</p>
+<h3>En Android (APK)</h3>
+<p><a class="b" href="https://github.com/ahidalgo1961/pista-libre/releases/latest/download/pista-libre.apk">📲 Descargar la app para Android (APK)</a> — siempre la última versión.</p>
+<ol>
+  <li>Abre la web en el teléfono Android y pulsa <span class="b">Descargar APK</span> en la barra de arriba (o el enlace de aquí encima, o «Descargar la app para Android» en «Fuentes y licencias», abajo).</li>
+  <li>Cuando termine la descarga, ábrela (desde la notificación o desde <i>Descargas</i>). Chrome puede avisar de que «este tipo de archivo puede ser dañino»: pulsa <i>Descargar de todos modos</i>.</li>
+  <li>Android pedirá permitir instalar apps desde Chrome (o desde el gestor de archivos): <i>Ajustes → Permitir de esta fuente</i>, vuelve atrás y pulsa <i>Instalar</i>.</li>
+  <li>Si aparece Google Play Protect diciendo que no reconoce la app, pulsa <i>Más detalles → Instalar de todos modos</i>: es normal en apps que no vienen de la Play Store.</li>
+  <li>Para actualizar, descarga e instala la APK nueva encima: se conservan tus rutas, favoritos y ajustes.</li>
+</ol>
+<h3 id="actualizar">Avisos de versión nueva</h3>
+<p>La app de Android lleva dentro su propia copia de los campos y del programa, así que se queda anticuada cuando se publica una versión nueva
+(los METAR, NOTAM, viento y techos de térmicas sí se descargan siempre al momento). Al abrirla, si hay conexión, comprueba si hay una APK más nueva y,
+si la hay, muestra arriba una barra azul: <i>«Hay una versión nueva de la app»</i>. Pulsa <span class="b">Actualizar</span>: la app la descarga, con su progreso, y abre la pantalla
+de Android, donde confirmas. La primera vez, Android pide permitir que Pista Libre instale aplicaciones: actívalo y vuelve atrás. No hace falta desinstalar nada.
+<span class="b">Más tarde</span> oculta el aviso durante 3 días. Para comprobarlo cuando quieras: <span class="b">☰ Menú → Ventanas → 🔄 Buscar actualización de la app</span>.
+En las versiones anteriores a la 140, el botón es «Descargar» y abre el navegador.</p>
+<p class="tip">La primera vez que uses «Cerca de mí», «Más cercanos» o el GPS, el teléfono pedirá permiso de ubicación: acéptalo.</p>
+
+<h2 id="pantalla">2. La pantalla principal</h2>
+<p id="modos">La app tiene <b>tres modos</b>, y se cambia de uno a otro con tres botones: arriba en el ordenador, abajo en el teléfono.</p>
+<table>
+  <tr><th>Modo</th><th>Para qué</th><th>Color</th></tr>
+  <tr><td><b>Mapa</b></td><td>Buscar campos, ver su ficha, elegir capas y planificar la ruta.</td><td>Azul</td></tr>
+  <tr><td><b>Simulador</b></td><td>Volar la ruta en casa, con visión sintética, relojes, planta y perfil (ver <a href="#simulador">simulador</a>).</td><td>Naranja</td></tr>
+  <tr><td><b>Vuelo</b></td><td>Volar de verdad con el GPS (ver <a href="#gps">apartado 13</a>).</td><td>Verde</td></tr>
+</table>
+<p>Puedes ir y volver cuando quieras. Si pasas del simulador al mapa, el simulador <b>se queda en pausa</b> donde estaba, y al volver sigue. Si pasas de un vuelo real al mapa, <b>el vuelo sigue grabándose</b>. Un punto de color junto al botón recuerda que hay algo en marcha. Para acabar del todo: ☰ Más → Cerrar el simulador, o ☰ Más → Terminar el vuelo.</p>
+<ul>
+  <li><b>El buscador</b>, con <span class="b">Filtros</span> al lado. En el teléfono flota sobre el mapa: ☰ abre el menú y el botón de la derecha, los filtros.</li>
+  <li><b>El mapa:</b> cada punto es un lugar de vuelo; el color indica el tipo (aeródromo, ULM, helipuerto, etc.). Acerca o aleja con los dedos o con <kbd>+</kbd> <kbd>−</kbd>.</li>
+  <li><b>Los nombres de los campos</b> crecen al acercar el mapa. De lejos salen los que caben sin pisarse (primero aeropuertos y aeródromos; si no cabe el nombre, el código OACI); de cerca, todos. Se quitan y se ponen en <b>Capas → Nombres de los campos</b>.</li>
+  <li><b>La lista de campos</b>: los que se ven con los filtros actuales. Está a la izquierda en el ordenador (la ✕ la cierra) y abajo en el teléfono, donde se agranda o se encoge arrastrando su tirador o tocándolo.</li>
+  <li><span class="b pk">Crear ruta</span>, encima de la lista, abre el planificador (ver <a href="#ruta">apartado 8</a>). Con una ruta hecha pone «Editar ruta». Mientras puedes cambiarla, el botón se pone <b>amarillo</b> y dice <b>«Editando ruta»</b>: púlsalo otra vez (o cierra la ventana de la ruta) para terminar. La ruta no se borra.</li>
+  <li><b>Los tres botones redondos del mapa:</b> <b>Capas</b> (meteo, espacios aéreos, rutas VFR, tráfico, buitres, altura de las térmicas y perfil de la ruta), <b>mi posición</b> (centra el mapa en ti y ordena la lista por cercanía) y el <b>ángel de la guarda</b>.</li>
+  <li id="rutabarra"><b>Editar la ruta con el mapa libre:</b> en el teléfono, «Editar ruta» abre solo una barra encima de la lista, con las millas, la hora de llegada y ↶ para quitar el último punto. Mantén pulsado un campo o un sitio del mapa para añadirlo. Para ver los datos de la ruta, toca la barra, deslízala hacia arriba o pulsa ▴; con ▾ se recoge otra vez, sin dejar de editar. En el ordenador también se recoge con ▾. La ✕ termina la edición.</li>
+  <li id="completa"><b>⛶ Pantalla completa:</b> un botón en los tres modos. En el ordenador, arriba, junto a ☰ Menú; en el teléfono, con los botones redondos del mapa, arriba a la derecha en el simulador y encima de «3D» en vuelo. En la app de Android quita la barra de estado y la de navegación (desliza desde un borde para verlas un momento) y se recuerda para la próxima vez. Se sale con el mismo botón o, en el ordenador, con Esc. En el iPhone, Safari no lo permite.</li>
+  <li id="aipilot"><b>¿Quién pilota?</b> En el simulador, el primer botón de abajo («Piloto») abre los tres modos. <b>Manual:</b> tú, con los mandos. <b>Auto-Pilot:</b> sigue la ruta activa. <b>AI-Pilot:</b> le escribes una misión («llévame a Sigüenza evitando las nubes y aterriza») y la IA elige la ruta, la altitud y la velocidad; el que vuela es el piloto automático. Mira la meteo, el relieve, los espacios aéreos, el combustible y los campos, y te dice cada decisión en una frase. Puedes darle más instrucciones en marcha. Si coges los mandos, quitas el piloto automático o cambias un valor, el avión vuelve a ser tuyo al momento.
+    La app comprueba cada orden de la IA antes de cumplirla: al menos 500 ft sobre el relieve, combustible con 30 minutos de reserva, y nada de zonas prohibidas ni clase A. Si se corta la conexión, sigue el Auto-Pilot. Solo funciona en el simulador, con tu clave de Anthropic (la misma del ángel), y cada consulta se cobra en tu cuenta: consulta al empezar, cuando cambia algo y cada 5 minutos en vuelo. Con el tiempo acelerado, vuelve a ×1 mientras piensa.</li>
+  <li id="unasola"><b>Una sola ventana a pantalla completa:</b> en el simulador y en vuelo real puedes dejar solo la vista <b>3D</b>, solo el <b>mapa</b> o solo el <b>perfil</b> vertical. Se entra con el botón ⛶ de la esquina de cada una, o en «Más». Arriba queda una barra para pasar de una a otra, con el punto al que vas, tu velocidad, altitud y rumbo, y la pausa en el simulador. Se sale con el último botón o con Esc, y todo vuelve a como estaba.</li>
+  <li><b>☰ Menú:</b> este manual, novedades, pantalla completa, buscar una versión nueva (en Android), mis rutas, mis vuelos, volar juntos, añadir un campo, las unidades de velocidad, la IA y las ventanas ocultas.</li>
+  <li><b>Carteles del mapa:</b> si uno te tapa algo, <b>arrástralo</b>; con un <b>doble toque</b> vuelve a su sitio. Las ventanas se arrastran igual, por su cabecera.</li>
+  <li><b>Ventanas del mapa</b> (lo que sale al tocar un punto del mapa: espacios aéreos, buitres, tráfico…): se colocan siempre en el hueco libre,
+  sin quedar debajo de los botones; si hace falta, el mapa se desplaza solo.</li>
+  <li><b>Toque rápido y pulsación larga.</b> En el mapa, <b>un toque rápido nunca selecciona nada</b> (así no pasa nada por un toque sin querer):
+    como mucho cierra la ventana que esté abierta y, si tocaste cerca de algo, te recuerda que hay que mantener pulsado.
+    Para seleccionar, <b>mantén el dedo quieto medio segundo</b>: bajo el dedo se llena un aro naranja y, al cumplirse, el teléfono da un
+    <b>leve temblor</b>. Con ratón: mantén pulsado el botón o usa el <b>botón derecho</b>. Si mueves el dedo, es arrastrar el mapa y no selecciona.
+    Los botones, paneles, listas y ventanas se siguen pulsando con un toque normal.</li>
+  <li><b>Qué hace la pulsación larga</b> depende del modo, y en cada modo es siempre igual:
+    <table>
+      <tr><th>Modo</th><th>Pulsas sobre un campo (o muy cerca, un dedo de margen)</th><th>Pulsas donde no hay campo</th></tr>
+      <tr><td>Mapa</td><td>Se abre su <b>ficha completa</b>.</td><td>Ventana <b>«En este punto»</b>: zonas de actividad, espacios aéreos, rutas VFR, NOTAM y, con capas de buitres, el riesgo de buitres. Si no hay nada, un aviso te lo dice.</td></tr>
+      <tr><td>✎ Editando ruta</td><td>El campo (o punto VFR) <b>se añade a la ruta</b>.<br>Sobre un <b>punto de la ruta</b> (su número) sale su tarjeta:
+        <b>✥ Mover</b> (queda rodeado de naranja y tu siguiente pulsación larga lo lleva allí, a un campo, punto VFR o sitio libre), <b>＋ Meter después</b> y <b>🗑 Eliminar</b>.<br>
+        Sobre el <b>circulito blanco</b> del centro de un tramo: tu siguiente pulsación larga mete ahí un punto nuevo.</td>
+        <td>Se añade un <b>punto de giro libre</b> (P1, P2…), o allí va el punto que estás moviendo. Editando la ruta no salen ventanas ni avisos de espacios aéreos: solo sirve para la ruta.</td></tr>
+      <tr><td>Vuelo</td><td>Sale una <b>ficha rápida</b> a la derecha, bajo los datos del GPS: distancia y rumbo desde ti, tiempo estimado, elevación, pistas, frecuencias y teléfono. Se cierra con ✕; el campo queda marcado con un círculo naranja.</td><td>Ventana «En este punto», como en tierra.</td></tr>
+    </table>
+    Si hay varias cosas cerca, gana la más próxima a tu dedo; los puntos de tu ruta ganan a los campos, y el campo siempre gana al espacio aéreo que lo rodea.
+    Los aviones del tráfico en vivo también se abren con pulsación larga. Con ratón, en el PC, los números de la ruta y los circulitos se pueden además arrastrar.</li>
+  <li><b>«Fuentes y licencias»</b>, al final del ☰ Menú, con el origen de todos los datos.</li>
+</ul>
+
+<h2 id="buscar">3. Buscar, ordenar y filtrar</h2>
+<h3>Buscar</h3>
+<p>Escribe en el buscador el nombre, el indicativo OACI (p. ej. <i>LECU</i> o <i>LPEV</i>), el municipio, la provincia o el distrito portugués. La lista y el mapa se
+filtran al escribir; con <kbd>Intro</kbd> se abre el primer resultado.</p>
+<h3>Ordenar la lista</h3>
+<ul>
+  <li><b>Por nombre</b>: alfabético.</li>
+  <li><b>Por pista más larga</b>.</li>
+  <li><b>Más cercanos</b>: por distancia a tu posición, en km y millas náuticas (NM). Si el teléfono no da la ubicación, ordena por distancia al centro del mapa (punto gris) y se reordena al mover el mapa. Con el GPS en vuelo activo, la lista se reordena mientras te mueves.</li>
+  <li id="combustible"><b>Combustible</b>: en Filtros → «Combustible» eliges MOGAS, AVGAS, UL91 o Jet A-1 y <b>se resaltan</b> los campos que lo tienen: con un aro amarillo en el mapa y los primeros de la lista, con ⛽. Los demás no desaparecen, solo se atenúan. «Sin combustible publicado» resalta los que no tienen dato. En la ficha está el detalle, con su fuente: la Guía VFR y el AIP de ENAIRE en España, y openAIP en Portugal y Francia. Muchos campos no lo publican: que no salga no quiere decir que no haya. Si lo sabes, márcalo en la ficha (se guarda en tu aparato) y pulsa «Proponerlo para todos». Llama siempre antes de contar con él.</li>
+</ul>
+<h3>Filtros</h3>
+<p>El botón <span class="b">Filtros</span> abre la <b>ventana de los filtros</b> sobre el mapa, como las demás: se arrastra por la cabecera y la ✕ la cierra (también está en <span class="b">☰ Menú → Ventanas</span>). En vuelo, los tipos de campo están en ☰ Más → Capas del mapa. Dentro se desplaza hacia abajo; al final está <span class="b">Cerrar filtros y ver el mapa</span>:</p>
+<ul>
+  <li><b>Países</b>: <b>España</b>, <b>Portugal</b> y <b>Francia</b>, cada uno se activa por separado (al principio solo está España). Al activar Portugal o Francia, el mapa se mueve para enseñarlo entero. Francia se descarga solo la primera vez que la activas (unos 1&nbsp;MB); después queda guardada para usarla sin conexión. Los espacios aéreos de un país desactivado no se dibujan, pero la ruta los tiene siempre en cuenta, aunque cruce la frontera.</li>
+  <li><b>Tipo</b> de lugar (aeródromos, ULM, helipuertos…).</li>
+  <li><b>Zonas de actividades</b> (AIP ENR 5.5): paracaidismo, vuelo libre, aeromodelismo, etc.</li>
+  <li><b>Espacios aéreos</b>: qué tipos dibujar y «solo los que empiezan por debajo de» una altitud. Aquí están también los botones <span class="b">Rutas VFR (ENAIRE)</span> y <span class="b">Puntos de notificación VFR</span>.</li>
+  <li><b>Buitres</b>: las capas de buitres.</li>
+  <li><b>Superficie</b> de la pista, <b>pista mínima</b> (metros), <b>provincia, distrito o departamento</b> (agrupados por país si hay más de uno activo), <b>con frecuencia publicada</b> y <b>solo favoritos</b>.</li>
+  <li><span class="b">Quitar filtros</span> vuelve a mostrarlo todo.</li>
+</ul>
+<p>La app recuerda lo que eliges: filtros, capas, la hora de la meteo, de la salida y del simulador (hasta que pulses «Ahora»), los ajustes y dónde dejaste el mapa. Si el día de esa hora ya pasó, se queda la misma hora de hoy o de mañana. Mientras haya uno que esconda campos, encima de la lista sale un aviso amarillo con cuáles son y el botón <span class="b">Quitar</span>. El buscador enseña también los campos escondidos por los filtros. <span class="b">Quitar filtros</span> no cambia los países elegidos.</p>
+<h3 id="portugal">Portugal</h3>
+<p>De Portugal hay unos 230 lugares (también Azores y Madeira), con pistas, frecuencias, espacios aéreos, puntos de notificación VFR, METAR y TAF explicados,
+viento en ruta, nubes, buitres y capa convectiva, igual que en España. Lo que solo publica ENAIRE (fichas y cartas oficiales, rutas VFR, zonas de actividades
+y NOTAM en el mapa) no existe para Portugal: la ficha de cada campo portugués enlaza con el AIP y los NOTAM de NAV Portugal y con la meteorología del IPMA, y
+en la ruta, los tramos que pasan por Portugal lo avisan para que consultes allí sus NOTAM.</p>
+<h3 id="francia">Francia</h3>
+<p>De Francia (metropolitana y Córcega) hay unos 1.800 lugares: aeródromos, bases ULM, campos y helipuertos, con pistas, frecuencias, espacios aéreos,
+puntos de notificación VFR, METAR y TAF explicados, viento en ruta, nubes y buitres, igual que en España. Se busca y filtra por <b>departamento</b>.
+Francia está en ficheros aparte que solo se descargan cuando la activas en <span class="b">Filtros</span> → Países, o cuando una ruta entra en Francia
+(entonces se cargan sus espacios aéreos y puntos VFR aunque no la tengas activada).</p>
+<p>Lo que solo publica ENAIRE (rutas VFR, zonas de actividades y NOTAM en el mapa) no existe para Francia. La ficha de cada campo francés enlaza con el
+<b>SIA</b> (AIP y cartas VAC), con <b>SOFIA Briefing</b> para los NOTAM y con <b>Météo-France Aéroweb</b>; los campos ULM, además, con la base
+<b>BASULM</b> de la FFPLUM, donde están las fichas y condiciones de uso de cada plataforma ULM (muchas son privadas y piden permiso previo).
+En la ruta, los tramos que pasan por Francia lo avisan para que consultes allí sus NOTAM y los SUP AIP.</p>
+
+<h2 id="ficha">4. La ficha de un campo</h2>
+<p>Al tocar un campo (en el mapa o en la lista) se abre su ficha con:</p>
+<ul>
+  <li><b>Datos básicos:</b> nombre, OACI, municipio y provincia, coordenadas, elevación, distancia a ti, teléfono y web si se conocen.</li>
+  <li><b>Llamar al campo:</b> los teléfonos de la ficha (del dato de contacto o del gestor del AIP) salen como botones verdes <span class="b">📞 +34-…</span>:
+  en el móvil, al tocarlos se abre el marcador con el número puesto; solo tienes que pulsar llamar. Los correos también se tocan para escribir.</li>
+  <li><b>Web del campo:</b> si el campo tiene web (de los datos o del gestor en el AIP), sale arriba en la ficha como botón azul <span class="b">🌐 dominio.es</span>:
+  al tocarlo se abre en el navegador del móvil. Las webs que aparezcan en el texto del gestor también se pueden tocar.</li>
+  <li><b>Pistas:</b> designación, longitud, anchura, superficie e iluminación, con un dibujo a escala.</li>
+  <li><b>Frecuencias</b> de radio.</li>
+  <li><span class="b">☆ Añadir a favoritos</span>: los favoritos se pueden filtrar con «Solo favoritos».</li>
+  <li><b>Fichas oficiales de ENAIRE</b> (AIP) y enlaces a la carta del aeródromo, cuando existen.</li>
+  <li><b>Meteorología:</b> METAR y TAF explicados (ver <a href="#meteo">apartado 5</a>), la <b>pista recomendada</b> según el viento (componentes de cara y cruzada) y la <b>previsión de viento</b> en el campo para las próximas 12 horas.</li>
+  <li><b>Buitres:</b> presencia alrededor del campo y altura de la capa convectiva (dónde puede haberlos) para el día y la hora que elijas.</li>
+  <li><b>NOTAM:</b> enlaces a la consulta oficial de NOTAM del aeródromo.</li>
+  <li><span class="b">Proponer una corrección</span>: ver <a href="#corregir">apartado 14</a>.</li>
+</ul>
+
+<h2 id="meteo">5. METAR y TAF explicados</h2>
+<p>El METAR (observación actual) y el TAF (previsión del aeródromo) se muestran <b>traducidos a castellano normal</b>, sin código:</p>
+<ul>
+  <li>Arriba, un resumen con color: <span class="sw" style="background:#15803d"></span>buenas condiciones VFR ·
+    <span class="sw" style="background:#1d4ed8"></span>VFR marginal · <span class="sw" style="background:#b91c1c"></span>no apto VFR (IFR) ·
+    <span class="sw" style="background:#a21caf"></span>muy malo (LIFR).</li>
+  <li>Hora de la observación en hora local y UTC; si tiene más de hora y media, avisa de que «ya es antiguo».</li>
+  <li>Viento, visibilidad, nubes (con su altura sobre el aeródromo), lluvia, niebla, tormentas, temperatura, punto de rocío y QNH.</li>
+  <li><b>En rojo</b>, lo peligroso: cumulonimbos, tormentas, visibilidad por debajo de 5 km, techos bajos, viento fuerte o racheado.</li>
+  <li>Avisos de <b>riesgo de niebla</b> (temperatura y rocío muy juntos) y de <b>hielo</b> con frío y humedad.</li>
+  <li>El TAF se divide en periodos: «Al principio del periodo», «Cambio gradual…», «A ratos…», «Con un 30 % de probabilidad…».</li>
+  <li>El código original sigue ahí, plegado («METAR original (código)»).</li>
+</ul>
+<p>Si el campo no tiene METAR, se muestran las estaciones más cercanas (hasta 80 km). Los METAR se actualizan cada 30 minutos.</p>
+
+<h3 id="meteomapa">Meteo en el mapa</h3>
+<p><b>Meteo</b>, en el botón redondo de <b>Capas</b>, colorea el mapa según lo bueno que está para volar en VFR. No se ve a la vez que los buitres o la altura de las térmicas, que también lo colorean: al encender una se quita la otra. Mientras haya colores en el mapa, una <b>barrita con la leyenda</b> dice qué significa cada uno y a qué hora corresponden. «Ver más» abre la explicación y el cambio de hora; la ✕ quita los colores.</p>
+<ul>
+  <li><b>Previsión por zonas, 48 horas:</b> cuadros de unos 50 km en <b style="color:#16a34a">verde</b> (buena), <b style="color:#ca8a04">amarillo</b> (marginal),
+    <b style="color:#ea580c">naranja</b> (mala) y <b style="color:#dc2626">rojo</b> (no volar). Cada cuadro toma el color de su peor dato:
+    <table>
+      <tr><th></th><th>Verde</th><th>Amarillo</th><th>Naranja</th><th>Rojo</th></tr>
+      <tr><td>Techo de nubes (sobre el terreno)</td><td>más de 3000 ft</td><td>1500–3000</td><td>1000–1500</td><td>menos de 1000 o niebla</td></tr>
+      <tr><td>Visibilidad (la de los modelos es poco fiable: sin niebla ni lluvia fuerte cuenta como mucho amarillo, y solo la niebla llega a rojo)</td><td>más de 8 km</td><td>5–8 km</td><td>3–5 km</td><td>menos de 3 km</td></tr>
+      <tr><td>Viento medio (o rachas)</td><td>menos de 12 kt</td><td>12–18 (rachas 25–30)</td><td>18–25 (rachas 30–38)</td><td>más de 25 (rachas de más de 38)</td></tr>
+      <tr><td>Lluvia y tormentas</td><td>nada</td><td>llovizna o lluvia débil</td><td>lluvia fuerte o chubascos fuertes</td><td>tormenta o mucha energía para tormentas</td></tr>
+    </table>
+    En el panel de abajo a la izquierda (igual que el de los buitres: se puede mover) eliges <b>a qué hora</b> (ver «Cuando llegues» más abajo), y con «Hora fija», la <b>hora</b> (◀ ▶ o el deslizador; «Ahora» vuelve a la hora actual), y qué <b>colorear</b>: todo junto o solo techo, visibilidad, viento o lluvia/tormentas.
+    <b>Mantén pulsado</b> un sitio del mapa para ver los datos de ese cuadro a esa hora.</li>
+  <li><b>METAR en los aeropuertos:</b> un aro de color en cada aeropuerto con METAR: <b style="color:#16a34a">verde</b> VFR, <b style="color:#2563eb">azul</b> MVFR,
+    <b style="color:#dc2626">rojo</b> IFR, <b style="color:#c026d3">morado</b> LIFR; gris si tiene más de 3 horas. Es lo observado ahora, así que con «Hora fija» solo se ve a la hora actual.</li>
+</ul>
+<h3 id="cuando">¿A qué hora? «Cuando llegues» u «Hora fija»</h3>
+<p>La meteo y la altura de los buitres se miran <b>a la misma hora</b> en los dos paneles, y hay dos formas de elegirla (los botones
+<span class="b">Cuando llegues</span> y <span class="b">Hora fija</span>, en cualquiera de los dos paneles):</p>
+<ul>
+  <li><b>Cuando llegues</b> (la normal): cada zona se pinta con la previsión de la hora a la que <b>llegarías a ella</b>, no la de ahora.
+    De poco sirve que el destino esté bien al salir si llegas tres horas después. Sin volar, se cuenta desde la <b>salida de la ruta</b> y su hora
+    de salida (la del panel de la ruta), con el tiempo de cada tramo (viento incluido). En <b>modo vuelo</b>, desde <b>tu posición y ahora</b>,
+    a tu velocidad sobre el suelo, por la ruta activada si la hay, y se va recalculando mientras vuelas (si te retrasas, cambian los colores).
+    A las zonas que no están en la ruta se llega en línea recta. Hace falta una ruta o el modo vuelo; si no, se usa la hora fija.
+    Las previsiones son de hora en hora: la de cada zona es la de la hora más cercana a tu llegada.</li>
+  <li><b>Hora fija</b>: todo el mapa a la misma hora, la que elijas con el deslizador (al moverlo en un panel, se mueve el otro).</li>
+</ul>
+<p>Debajo de cada panel pone <b>cuándo se calculó</b> la previsión (se renueva cada 3 horas), y en la cabecera, a qué hora la estás viendo.
+Al mantener pulsado el mapa, el detalle dice también la hora a la que llegarías a ese sitio.</p>
+<p>Lo puedes ajustar en <span class="b">Filtros → Meteo</span> (solo la previsión, solo los METAR, o qué colorear). La previsión es de Open-Meteo y se renueva cada 3 horas;
+el techo de nubes es <b>estimado</b> con la nubosidad del modelo a varias alturas (unos ±500 ft). Es orientativa: consulta siempre la meteo oficial (AEMET) antes de volar.</p>
+<h2 id="buitres">6. Buitres</h2>
+<p>Los buitres son un riesgo real de impacto en España. La app tiene dos capas, en el botón redondo de <b>Capas</b>. Puedes ver las dos juntas (el color es la altura y el borde marrón, dónde se han visto), pero no a la vez que la meteo:</p>
+<ul>
+  <li><span class="b or">Buitres</span>: <b>dónde</b> se han observado (observaciones científicas de GBIF agrupadas en celdas), y las colonias del AIP.</li>
+  <li><span class="b or">Altura de los buitres</span>: <b>hasta qué altura</b> puede haberlos. Los buitres planean en las térmicas, dentro de la <b>capa convectiva</b>, que crece a lo largo del día con el sol. Por encima de esa capa es casi imposible encontrarlos. La capa depende del día y la hora: por defecto se ve a la hora a la que llegarías a cada zona, o elige tú la hora en su panel (ver <a href="#cuando">«Cuando llegues» u «Hora fija»</a>).</li>
+</ul>
+<p>Con una ruta, cada tramo indica el riesgo de buitres, y el perfil vertical dibuja la capa convectiva para que veas si vas dentro o por encima.
+Mantén pulsado cualquier punto del mapa para ver los buitres y la altura de las térmicas allí.</p>
+
+<h2 id="espacios">7. Espacios aéreos, rutas y puntos VFR</h2>
+<ul>
+  <li><b>Espacios aéreos</b> (openAIP): CTR, ATZ, TMA, zonas restringidas, peligrosas, prohibidas… Actívalos en Filtros. Al tocar el mapa ves los que hay en ese punto, con sus límites y frecuencias.</li>
+  <li><b>Rutas VFR de ENAIRE</b>: líneas verdes (discontinuas si son de un solo sentido); con zoom se ve su nombre.</li>
+  <li><b>Puntos de notificación VFR de ENAIRE</b>: triángulos (lleno: obligatorio; hueco: a petición; verde: de ruta VFR; círculo: de referencia). Se ven en modo ruta y se pueden añadir a ella. Se ocultan con el botón <span class="b">Puntos VFR</span>.</li>
+  <li id="mispuntos"><b>Puntos de notificación de cada campo, y los tuyos</b>: la ficha de un campo lista sus puntos, con distancia y rumbo desde él, y con la ficha abierta se ven en el mapa (en vuelo, los de la salida y la llegada de la ruta). Si falta alguno, <span class="b">+ Crear un punto</span>: nombre corto (W, NE…), lugar, tipo, campo al que pertenece y coordenadas, escritas (40°51'53"N 003°17'30"W o 40.8647, -3.2917) o con <span class="b">📍 Elegir en el mapa</span>. Los tuyos salen en morado, se pueden cambiar o borrar, y sirven igual que los demás en las rutas y en las llamadas de radio. Se guardan solo en ese dispositivo: <span class="b">Copiar mis puntos</span> y <span class="b">Pegar puntos</span> los pasan a otro. Los de Robledillo (W y NE) no son de ENAIRE: compruébalos con el campo.</li>
+</ul>
+
+<h2 id="ruta">8. Planificar una ruta</h2>
+<h3>Crear la ruta</h3>
+<ol>
+  <li>Pulsa <span class="b or">Ruta</span> en el mapa. Aparece el panel de la ruta.</li>
+  <li>Toca en orden los aeródromos o puntos VFR por los que quieres pasar: el primero es la salida y el último la llegada.</li>
+  <li id="rutacerrada"><b>Ruta cerrada</b> (volver al campo de salida): con dos puntos o más, toca el <b>punto de salida</b> en el mapa y elige <span class="b">↩ Cerrar ruta</span>, o usa ese mismo botón en el panel de la ruta. La chapa de la salida lleva entonces los dos números (por ejemplo, 1·4), los puntos que añadas van antes de la vuelta, y si mueves la salida se mueve también la llegada. <span class="b">↪ Abrir ruta</span> quita la vuelta.</li>
+  <li><b>Puntos de giro libres:</b> si quieres girar donde no hay campo ni punto VFR (un pueblo, un embalse, un cruce…), toca ese sitio del mapa
+  y se añade un <b>punto de usuario</b> (morado, P1, P2…). Después puedes arrastrarlo para afinarlo. Ojo: si tocas muy cerca de un campo o punto VFR,
+  se añade ese campo o punto (aleja un poco el dedo o acerca el zoom si quieres un punto libre justo al lado).</li>
+  <li>Rellena arriba la <b>velocidad</b> (nudos), la altitud de <b>crucero</b> (pies) y la hora de <b>salida</b> (hora local; si no la tocas es «ahora»; <span class="b">Ahora</span> vuelve a la hora actual).</li>
+  <li>Si quieres, ajusta la <b>subida</b> (velocidad en nudos, vacía es el 80 % de la de crucero; y régimen de ascenso, 500 ft/min si no lo cambias)
+  y la <b>bajada</b> (velocidad, vacía es la de crucero; y régimen de descenso, 500 ft/min).</li>
+</ol>
+<p>La ruta se guarda sola en el dispositivo: al volver a abrir la app sigue ahí.</p>
+<p><b>Tiempos:</b> el tiempo de cada tramo, el total y las horas de paso tienen en cuenta el <b>viento previsto</b> en cada tramo la <b>subida</b>
+y la <b>bajada</b>: desde la elevación del campo de salida (o desde la altitud del tramo anterior) se sube a la del tramo a la velocidad y el régimen
+de subida, y si la subida no termina en un tramo sigue en el siguiente. Las bajadas (a un tramo más bajo o al campo de llegada) terminan en el punto,
+a la velocidad y el régimen de bajada. Si la ruta empieza o acaba en un punto que no es un aeródromo, se supone que ahí ya vas o sigues volando.</p>
+<h3>Guardar y recuperar rutas</h3>
+<p><span class="b">💾 Guardar</span> (en el panel de la ruta) guarda la ruta en el dispositivo con un nombre, junto con sus altitudes y velocidades
+(crucero, subida y bajada). <span class="b">📂 Mis rutas</span> abre la lista de rutas guardadas: <span class="b">Cargar</span> la pone como ruta actual
+y 🗑 la borra. Si guardas otra con el mismo nombre, te pregunta si quieres sustituirla.</p>
+<h3>¿Hay ruta? ¿Está activada?</h3>
+<p>Arriba a la derecha del mapa, debajo de los botones de los buitres, un cartel dice siempre en qué estado está la ruta:</p>
+<ul>
+  <li><b>✕ Sin ruta</b> (gris): no hay ruta creada. Si tienes rutas guardadas, trae el botón <span class="b">📂 Mis rutas</span> para cargar una, también en modo vuelo.</li>
+  <li><b>○ Ruta … NO ACTIVADA</b> (blanco con borde rosa discontinuo): hay una ruta creada, pero el GPS no te guía por ella. La línea de la ruta en el mapa es discontinua. La ruta <b>se sigue viendo aunque salgas del modo «Ruta»</b> (de editarla); si no la quieres en el mapa, <span class="b">👁 Ocultar</span> la quita sin borrarla y <span class="b">👁 Ver ruta</span> la vuelve a poner. Editándola, o activada en vuelo, se ve siempre.</li>
+  <li><b>● RUTA ACTIVADA</b> (rosa lleno): estás en modo vuelo con la ruta activada; dice el tramo en el que vas. La línea de la ruta es continua.</li>
+</ul>
+<p>La ruta solo se puede activar en modo vuelo, y al salir del modo vuelo queda sin activar.</p>
+<p>En el mapa, cada punto de la ruta lleva su <b>número de orden</b> en un círculo rosa (morado si es un punto tuyo). Si el punto es un <b>aeródromo</b>,
+al lado se ve también su nombre (el código OACI y, debajo, el nombre corto), y en los perfiles vertical y pequeño, el número con el OACI o el nombre
+(en el grande, con el nombre completo si cabe).</p>
+<p id="manga"><b>Manga de viento en el destino:</b> si el último punto de la ruta es un aeródromo, en su cartel (el del nombre) sale una <b>manga</b> naranja y blanca que apunta hacia donde sopla el viento
+y se llena por franjas (cada franja, unos 3 kt; llena del todo con 15 kt o más). Al lado dice el viento (de dónde viene en grados / nudos, y G las rachas) y de dónde sale el dato:
+el <b>METAR</b> del campo (o de uno a menos de 5 NM) si vas a llegar en menos de una hora; si no, el <b>viento previsto para tu hora de llegada</b> (Open-Meteo);
+en el simulador con viento manual, ese viento. Se actualiza sola cada pocos segundos.</p>
+<p id="vientomapa"><b>Flechas de viento sobre la ruta:</b> en el mapa, sobre la línea de la ruta, unas flechas en un círculo blanco dan el viento previsto <b>a la altitud de cada tramo</b> y
+<b>a la hora a la que pasas</b> por allí. Apuntan hacia donde sopla el viento (con el norte arriba, como el mapa), y el número son los nudos. Color: <b style="color:#16a34a">verde</b> te empuja (5 kt o más de cola),
+<b style="color:#dc2626">rojo</b> te frena (5 kt o más de cara), <b style="color:#6b7280">gris</b> sobre todo cruzado. Cuanto más te acercas, más flechas (una cada poco más de un dedo de pantalla); no tapan el rótulo del centro de cada tramo.
+Se quitan en Filtros → Viento.</p>
+<p id="vientoperfil"><b>Viento por altitudes en el perfil grande:</b> con la casilla <span class="b">Viento</span> (junto al zoom) marcada, el perfil vertical lleva una rejilla de <b>flechas</b>
+con el viento previsto a cada altitud (cada 1000 ft, o 2000 si el dibujo es alto) y <b>a la hora a la que pasas</b> por cada sitio. Las flechas se ven <b>desde arriba, con la ruta hacia la derecha</b>:
+una flecha hacia la derecha es viento de cola; hacia la izquierda, de cara; hacia abajo, cruzado desde la izquierda de la ruta hacia su derecha. El color dice lo que te afecta:
+<b style="color:#16a34a">verde</b> te empuja (5 kt o más de cola), <b style="color:#dc2626">rojo</b> te frena (5 kt o más de cara), <b style="color:#6b7280">gris</b> es sobre todo cruzado; el número son los nudos.
+Así se ve de un vistazo si a otra altitud hay mejor viento. Si la hay, una <b>raya verde discontinua</b> marca en cada tramo la altitud recomendada (💡) con los minutos que ganarías.
+Al pasar el dedo o el ratón por el dibujo, abajo sale también el viento a tu altitud en ese punto.</p>
+<p id="altmejor"><b>💡 Altitud recomendada por tramo:</b> con el viento previsto, la app prueba en cada tramo (de 10 NM o más) las altitudes que se pueden volar,
+de 500 en 500 ft entre 1500 y 9500 ft: a <b>1000 ft o más sobre el relieve</b> del tramo y <b>sin entrar en más espacios aéreos</b> (ni NOTAM ni zonas activas) que a la altitud que tienes puesta.
+Si alguna te hace ganar al menos 2 minutos en el tramo, debajo del viento del tramo sale «💡 A 3.000 ft el viento va mejor…», con el viento, la velocidad sobre el suelo y los minutos que ganas,
+y el botón <span class="b">Usar 3.000 ft</span>, que pone el tramo a esa altitud. Tiene en cuenta que subir más cuesta algo de tiempo. En vuelo, con la ruta activada, el cartel del GPS te lo dice para el tramo en el que vas.</p>
+<h3 id="alternos">Viento en los alternativos</h3>
+<p>Por si hay que improvisar un aterrizaje: con una ruta, los campos que hay a <b>menos de 15 NM</b> de ella llevan una <b>manga</b> pequeña al lado (con el mapa a escala de zoom 8 o más),
+con el viento en el suelo <b>a la hora a la que pasarías por allí</b> (METAR si lo hay y llegas en menos de una hora; si no, el previsto, con rachas). El aro de la manga dice cómo está la pista que usarías con ese viento
+(la de más viento de cara), según tu <b>límite de viento cruzado</b> (12 kt por defecto; cámbialo en Filtros → Viento):</p>
+<ul>
+  <li><b style="color:#16a34a">Verde</b>: cómoda. <b style="color:#f59e0b">Ámbar</b>: cerca de tu límite (más de 3/4), rachas de 25 kt o más, o viento de 20 kt o más.
+    <b style="color:#dc2626">Rojo</b>: el cruzado (contando las rachas) pasa de tu límite, o tendrías más de 5 kt de cola. <b style="color:#9ca3af">Gris</b>: sin datos de viento o de las pistas.</li>
+  <li>Tocando la manga: el viento, de dónde sale el dato, a qué hora pasas, la pista que usarías con su viento de cara y cruzado, las demás pistas y «Ver la ficha».</li>
+  <li>La manga del <b>destino</b> (en su cartel) también dice la pista y el cruzado, con el mismo color.</li>
+  <li>En vuelo, <span class="b">🛬 Alternativos</span> en el cartel del GPS lista los <b>campos más cercanos</b> (a menos de 50 NM): rumbo directo, distancia, minutos, viento, pista y color. «Ver» lleva el mapa allí.</li>
+  <li id="directo"><b>Directo a un campo</b>: <span class="b">Directo</span>, en esa lista, deja la ruta que llevabas y activa una <b>temporal</b> de un solo tramo, de donde estás a ese campo, a la altitud que llevas. En el simulador, el piloto automático va hacia él y hace el circuito. Es una línea recta: mira en <span class="b">Perfil</span> el relieve y los espacios aéreos. <span class="b">↩ Volver a la ruta</span> recupera la de antes en el mismo tramo; también vuelve al salir del modo vuelo.</li>
+</ul>
+<p>Es una ayuda: comprueba siempre la ficha del campo (si está abierto, si es privado, el estado de la pista).</p>
+<h3>Cambiar la ruta</h3>
+<ul>
+  <li><b>Mover o eliminar un punto:</b> mantén pulsado su número (leve temblor) y, en su tarjeta, elige <b>✥ Mover</b> y mantén pulsado donde quieras llevarlo, o <b>🗑 Eliminar</b>. Con ratón también puedes arrastrarlo. Mientras lo arrastras, un <b>aro naranja con el nombre</b> («→ LECN») te marca el aeródromo o punto VFR al que se va a pegar si lo sueltas ahí; si no sale el aro, quedará como punto libre. Si lo llevas cerca de un aeródromo o punto VFR, se pega a él (el aeródromo gana a un punto VFR casi igual de cerca); si no, se crea un <b>punto de usuario</b> (morado, P1, P2…).</li>
+  <li><b>Meter un punto en medio:</b> mantén pulsado el circulito blanco del centro del tramo y luego mantén pulsado donde quieras el punto nuevo (con ratón también puedes arrastrar el circulito).</li>
+  <li><span class="b">Editar puntos</span>: lista con ↑ ↓ (cambiar el orden), ✕ (quitar) y ＋ (meter puntos después de uno: luego mantén pulsado en el mapa).</li>
+  <li><span class="b">Deshacer</span> quita el último punto · <span class="b">Invertir</span> da la vuelta a la ruta · <span class="b">Borrar</span> la elimina.</li>
+  <li><span class="b">Minimizar ▾</span> pliega el panel para ver el mapa.</li>
+</ul>
+<h3>Información de la ruta</h3>
+<ul>
+  <li>Arriba: distancia total y <b>hora de llegada</b>.</li>
+  <li><b>Previsión (TAF) a tu llegada:</b> el tiempo previsto en el aeródromo de llegada a tu hora de aterrizaje, con un resumen en color (bueno / a ratos puede empeorar / malo para VFR). Si el TAF no cubre esa hora, lo dice.</li>
+  <li><b>Tiempo (METAR explicado)</b> de la salida, la llegada y los aeródromos de en medio (o de la estación más cercana a menos de 30 km). Toca cada uno para ver el METAR completo y el TAF.</li>
+  <li>Avisos de <b>margen sobre el relieve</b> si algún tramo pasa a menos de 500 ft del terreno.</li>
+</ul>
+
+<h2 id="tramos">9. Lo que se ve en cada tramo</h2>
+<p><b>En el mapa</b>, sobre la línea de cada tramo: el rumbo verdadero, la altitud y la flecha del sentido de vuelo
+(«070° · 4500 ft ▶»), y debajo el viento y la velocidad sobre el suelo («viento 270°/19 kt · GS 97 kt»). En tramos cortos
+aparece al acercar el mapa.</p>
+<p><b>En el panel</b>, cada tramo muestra:</p>
+<ul>
+  <li>Distancia (NM), rumbo verdadero, tiempo sin viento y altitud del tramo.</li>
+  <li><b>Pasas</b>: la franja horaria en que lo vuelas (hora local y UTC).</li>
+  <li><b>Viento</b> previsto a la altitud del tramo y a esa hora: componente de cara o de cola y cruzada, <b>rumbo a seguir</b> (ya corregido por el viento), <b>velocidad sobre el suelo</b> y tiempo con viento. En rojo si el viento es de 25 kt o más.</li>
+  <li><b>A X ft entras en</b>: los espacios aéreos que atraviesas a esa altitud, con su clase, límites y frecuencia.</li>
+  <li><b>NOTAM</b> del tramo (ver <a href="#notam">apartado 11</a>).</li>
+  <li>Riesgo de <b>buitres</b>, si las capas de buitres están activas.</li>
+</ul>
+<p class="tip">Los rumbos son <b>verdaderos</b>. Para la brújula, aplica la declinación magnética de la zona (en la Península, del orden de 1° a 2° W).</p>
+
+<p id="carteles" class="tip"><b>Los carteles de la ruta</b> se adaptan a lo que ocupa en pantalla: de lejos, solo el código de los extremos; más cerca, el rumbo y la altitud de cada tramo; y al acercarte más, los nombres y el viento.</p>
+<h2 id="perfil">10. El perfil vertical</h2>
+<p class="tip"><b>Nombres en el mapa:</b> al acercar el mapa (desde un zoom de unos 40 km de lado) aparecen solos los nombres de los campos, sin pisarse: primero los aeropuertos, luego aeródromos, campos y helipuertos. Si un nombre no cabe sin tapar otro, no se pone; acerca un poco más y aparece. Al alejar se van.</p>
+<p class="tip"><b>Mini perfil al pie del mapa:</b> cuando hay una ruta, abajo del mapa se ve en pequeño su perfil vertical: el relieve, tu altitud
+en cada tramo (línea rosa, con su altitud escrita encima), rayas de altura, los espacios aéreos, NOTAM y zonas de actividad que cruzas (los mismos colores que en el mapa), los puntos de la ruta y, en rojo, los sitios donde pasas a menos de 500 ft del terreno. En modo vuelo, un punto naranja
+marca dónde vas tú. Tócalo para abrir el perfil completo. Tiene <b>zoom y desplazamiento</b>: la rueda del ratón o dos dedos acercan, arrastrar mueve el tramo que ves, y sus botones <span class="b">+</span> / <span class="b">−</span>, <span class="b">⤢</span> (toda la ruta) y, en vuelo, <span class="b">⌖</span> (seguir al avión: 40 NM alrededor de ti). Con zoom, abajo pone el tramo que ves («22–54 de 194 NM»). Con la previsión de viento cargada, encima de tu línea van <b>flechas de viento</b> a la altitud planificada y a la hora a la que pasas, con los nudos (verde si te empuja, rojo si te frena, gris si es cruzado). Como los demás paneles, tiene su cabecera: <span class="b">Minimizar ▾</span> lo deja en una barrita
+(<span class="b">Mostrar ▴</span> lo abre) y arrastrándolo por la cabecera lo pones donde quieras (doble toque en la cabecera: a su sitio). Se apaga del todo en <span class="b">Filtros → Mapa</span>
+o con el botón <span class="b">Mini perfil</span> del panel de la ruta (rosa cuando está encendido). Mientras editas la ruta se ve arriba del todo en el panel de la ruta (o, con el panel minimizado, al pie del mapa encima de su barra).
+<b>Volando sin ruta, o a más de 10 NM de ella</b>, enseña lo que tienes delante si sigues con el rumbo que llevas: 25 NM de relieve y espacios aéreos, el tráfico y, a trazos, hacia dónde vas si sigues subiendo o bajando igual.</p>
+<p>Pulsa <span class="b pk">Perfil vertical</span> en el panel de la ruta. Es la ruta vista de lado: a la izquierda la salida,
+a la derecha la llegada; a la izquierda la altitud en pies y abajo, en dos filas, las <b>millas</b> (NM) desde la salida y la <b>hora</b>
+(local) a la que pasas por cada sitio, según la hora de salida, la velocidad de la ruta, la <b>subida</b>, la <b>bajada</b> y el <b>viento previsto</b> en cada tramo a su altitud
+y a esa hora (con viento de cara tardas más; sin previsión, se calcula sin viento). Al tocar el dibujo también te dice a qué hora pasas por ese punto.</p>
+<p><b>Zoom:</b> en el móvil el dibujo queda apretado; pellizca con dos dedos sobre él, o pulsa <span class="b">+</span>, para ampliarlo
+(hasta ×16) y desliza a los lados para recorrer la ruta. La escala de altitudes se queda fija a la izquierda. <span class="b">Ver toda la ruta</span>
+vuelve al dibujo completo. En el ordenador también vale Ctrl + rueda del ratón.</p>
+<ul>
+  <li><b>Relieve</b> real del terreno (marrón), <b>tu vuelo</b> (línea rosa: despegue desde el terreno, subida y bajada a 500 ft/min, aterrizaje en el terreno), los <b>espacios aéreos</b> y NOTAM entre sus límites.</li>
+  <li><b>Techo de los buitres</b>: raya de puntos marrón con buitres dibujados. Por debajo de la raya puede haber buitres; por encima es
+  prácticamente imposible encontrarlos. Es el techo de las térmicas en las que planean (más 150 m de margen) <b>a la hora a la que pasas</b>
+  por cada sitio, calculada con la hora de salida y la velocidad de la ruta: si cambias la «Salida», la raya cambia. Donde no hay térmicas a esa
+  hora no se dibuja. Si vas por debajo, sale un aviso en rojo con las millas. Con el botón «Altura de los buitres» activo, además se colorea la zona de debajo.
+  Hay previsión para hoy y mañana.</li>
+  <li><b>Nubes</b> (gris): la nubosidad prevista a cada altitud, a la hora a la que pasas por cada sitio. Cuanto más oscuro, más cubierto. Si tu vuelo
+  atraviesa nubes con la mitad del cielo cubierto o más, arriba sale un aviso en rojo con las millas en que ocurre: sube o baja ese tramo.</li>
+  <li><b>Nubes del METAR</b> (raya negra discontinua) en la salida, la llegada y los aeródromos de en medio que tienen METAR: las capas observadas
+  (FEW pocas, SCT dispersas, BKN muy nuboso, OVC cubierto) a su altura real. En rojo si hay cumulonimbos (CB) o torres de cúmulos (TCU).</li>
+  <li><b>Pasa el dedo o el ratón</b> por el dibujo para ver en cada punto tu altitud, el relieve, el margen, las nubes previstas y los espacios aéreos (marcando si vas DENTRO).</li>
+</ul>
+<p class="warn">La previsión de nubes es de un modelo meteorológico (Open-Meteo) por niveles de presión: da una idea de dónde habrá nubes, pero no su base
+exacta. Para decidir, mira siempre el METAR, el TAF y los mapas significativos de AEMET o del IPMA.</p>
+<h3>Cambiar la altitud de los tramos</h3>
+<ul>
+  <li><b>Flechas ▼ ▲</b> junto a cada tramo: bajan o suben 500 ft. «Crucero (todos)» cambia todos a la vez.</li>
+  <li><b>Escribiendo</b> la altitud en la casilla.</li>
+  <li><b>Arrastrando en el dibujo</b>: arriba o abajo el círculo del tramo o cualquier punto de su línea rosa. Con el dedo, primero <b>mantén pulsado medio segundo</b> (leve temblor) y luego arrastra: un toque o un roce rápido no cambia la altitud. Con ratón se arrastra directamente. La altitud va en múltiplos de 500 ft.</li>
+</ul>
+<h3>Partir un tramo en dos</h3>
+<p>Mantén pulsado un punto del dibujo (con ratón, un clic) y pulsa <span class="b">✂ Partir el tramo aquí</span>: se crea un punto de usuario y cada trozo
+puede ir a una altitud distinta. <span class="b">Soltar</span> cancela. En «Editar los puntos de la ruta» puedes reordenar o quitar puntos también desde aquí.</p>
+
+<h2 id="notam">11. NOTAM de la ruta</h2>
+<p>Con una ruta de 2 o más puntos, la app descarga los NOTAM con zona de ENAIRE y muestra los que tocan un pasillo de 2 NM a cada lado de la ruta.
+Interpreta su horario (horas, días de la semana, días del mes, salida y puesta del sol) para la <b>hora a la que pasas por cada tramo</b>:</p>
+<ul>
+  <li><span class="sw" style="background:#dc2626"></span><b>Rojo</b>: activo a tu paso. Entra también en el perfil vertical.</li>
+  <li><span class="sw" style="background:#f97316"></span><b>Naranja discontinuo</b>: se activa o termina a menos de 1 hora de tu paso (margen por si sales más tarde).</li>
+  <li><b>Fuera de horario a tu paso</b>: no se dibuja; se lista aparte, plegado, con la próxima activación.</li>
+  <li>Si un horario no se entiende, se da por activo y avisa «horario sin interpretar».</li>
+</ul>
+<p>Cambia la hora de <b>Salida</b> para ver los NOTAM de otro momento. El botón <span class="b">NOTAM</span> del panel los muestra u oculta.</p>
+<p class="warn">Solo se incluyen los NOTAM que tienen una zona dibujada (no los de pista cerrada, frecuencias, etc.). Consulta siempre el PIB oficial de ENAIRE.
+Los NOTAM de <b>Portugal</b> y <b>Francia</b> no salen aquí: los tramos que pasan por esos países lo avisan; consúltalos en NAV Portugal o en SOFIA Briefing (Francia).</p>
+
+<h2 id="exportar">12. Copiar y exportar la ruta</h2>
+<table>
+  <tr><th>Botón</th><th>Qué hace</th><th>Para qué</th></tr>
+  <tr><td><span class="b">Copiar</span></td><td>Copia la ruta como texto: tramos con rumbo, distancia, tiempo, altitud, hora de paso, viento, espacios aéreos con frecuencias, NOTAM, TAF de llegada, METAR y coordenadas de los puntos.</td><td>Pegarla en WhatsApp, un correo o el bloc de notas.</td></tr>
+  <tr><td><span class="b">GPX</span></td><td>Descarga un archivo .gpx.</td><td>Garmin, OzRunways, Avenza y casi cualquier app de navegación.</td></tr>
+  <tr><td><span class="b">SkyDemon</span></td><td>Descarga un .flightplan con la altitud de cada tramo.</td><td>En SkyDemon: abre el archivo (o <i>Plan → Import</i>).</td></tr>
+  <tr><td><span class="b">Garmin / ForeFlight</span></td><td>Descarga un .fpl (formato Garmin).</td><td>Garmin Pilot y ForeFlight: ábrelo con la app (<i>Compartir → Abrir con</i>).</td></tr>
+</table>
+<p>En la APK, los botones de descarga abren el menú <i>Compartir</i> de Android para mandar el archivo a la app que quieras.</p>
+
+<h2 id="gps">13. Vuelo (GPS)</h2>
+<p>Pulsa <span class="b">Vuelo</span>. Se enciende el GPS, el mapa ocupa toda la pantalla y la pantalla no se apaga. Verás:</p>
+<ul>
+  <li><b>Arriba, una franja</b> con el punto al que vas, la distancia, el rumbo y la hora de llegada. Sin ruta, toca la franja para elegir una guardada; con una ruta sin activar, tócala para activarla.</li>
+  <li><b>Abajo, tres números grandes</b>: velocidad sobre el suelo, altitud GPS y derrota. Debajo, la frecuencia de radio que toca.</li>
+  <li><b>Alternativos, Ruta, Ángel y ☰ Más</b> (capas, listas de chequeo, volar juntos, terminar el vuelo).</li>
+  <li><b>3D</b>: la visión sintética con tus datos reales. El otro botón redondo centra el mapa en tu avión.</li>
+</ul>
+<p>En vuelo <b>el mapa no añade ni mueve puntos de la ruta</b>. «‹ Vuelo real», arriba, vuelve al mapa sin parar el vuelo. Para acabar, ☰ Más → <b>Terminar el vuelo</b>: apaga el GPS y guarda la grabación. Si cierras la app en vuelo, al abrirla sigue en vuelo.</p>
+<p>Y dentro del modo vuelo, la ruta puede estar <b>sin activar</b> o <b>activada</b>:</p>
+<ul>
+  <li><b>Sin activar</b>: el cartel del GPS da <b>GS</b> (velocidad sobre el suelo), <b>TRK</b> (trayectoria), <b>altitud GPS</b>, tus coordenadas y la
+  precisión. La ruta se ve en el mapa, pero el GPS no la tiene en cuenta. Si hay una ruta hecha, el cartel ofrece <span class="b pk">▶ Activar la ruta</span>.</li>
+  <li><b>Activada</b>: el GPS te guía tramo a tramo (ver abajo).</li>
+</ul>
+<p>En el modo vuelo verás un <b>avión</b> en tu posición, girado según tu trayectoria, con un círculo de precisión y la traza de lo volado. El mapa te sigue;
+si lo mueves con el dedo, aparece <span class="b">Centrar</span> para volver a seguirte.</p>
+<p>En la app de Android, la posición es la misma que la de Google Maps (satélites, wifi y red móvil), así que aparece enseguida, también
+dentro de un hangar o junto a una ventana. La primera vez la app pide permiso de ubicación: elige <b>«Mientras se usa la app»</b> y
+<b>ubicación precisa</b>. Si el cartel dice que la ubicación está desactivada, actívala en los ajustes rápidos del teléfono y vuelve a pulsar «Vuelo».</p>
+<h3 id="seguir">Ruta activada</h3>
+<p>En modo vuelo y con una ruta hecha, pulsa <span class="b pk">▶ Activar la ruta</span> en el cartel del GPS. La ruta queda <b>activada</b>
+y empieza por el tramo más cercano por delante de ti; si aún no has llegado al punto 1 (el origen) y estás a más de 1 NM de él,
+empieza yendo <b>directo al punto 1</b> («→ 1 · LEBA … directo al punto 1»), y al llegar a él sigue con el tramo 1. El cartel te dice:</p>
+<ul>
+  <li><b>→ el punto al que vas</b>, con la distancia, el rumbo directo desde donde estás, el <b>ETE</b> (tiempo que te falta a tu velocidad sobre el suelo) y la <b>ETA</b> (hora a la que llegas).</li>
+  <li><b>Cuánto te has desviado</b> del tramo y hacia dónde corregir: en verde si vas en ruta o casi, en amarillo a partir de 0,3 NM y
+  en rojo a partir de 1 NM.</li>
+  <li>El número de tramo, su rumbo, la <b>altitud planificada</b> del tramo y cuánto estás por encima o por debajo.</li>
+  <li><b>Destino</b>: lo que falta hasta el final de la ruta, en millas, ETE y ETA.</li>
+</ul>
+<p>En el mapa, el tramo activo se resalta en rosa y una raya negra va de tu avión al punto. Al llegar a un punto (a menos de 0,5 NM) o al pasarlo
+de través, la app <b>pasa sola al tramo siguiente</b> y lo dice por voz si tienes activado el aviso por voz (Filtros → Tráfico en vivo):
+<i>«Punto LEMD. Ahora hacia LEZG, rumbo cero cinco ocho, 134 coma 4 millas»</i>. Con <span class="b">◀ Tramo</span> y <span class="b">Tramo ▶</span>
+cambias de tramo a mano; desde el tramo 1, <span class="b">◀ Al punto 1</span> te manda directo al origen de la ruta desde donde estés
+(por ejemplo, si activas la ruta ya volando y quieres pasar por el punto 1). <span class="b">Perfil</span> abre el perfil vertical, y con <span class="b">■ Desactivar ruta</span> dejas de seguir la ruta (sigues en modo vuelo). Si cierras la app, la ruta sigue activada al volver,
+salvo que la hayas cambiado.</p>
+<h3 id="simulador">Simulador</h3>
+<p id="simwin">Pulsa <span class="b">Simulador</span>: ya estás volando. El avión aparece sobre la salida de tu ruta, si tienes una; si no, sobre el campo de la ficha abierta o en el centro del mapa.</p>
+<ul>
+  <li><b>Arriba, una línea</b>: el punto al que vas, distancia, rumbo y hora de llegada. Sin ruta activada, en su lugar sale un botón rosa: <span class="b pk">Elegir ruta</span> o <span class="b pk">Activar la ruta</span>. Con ella activada, ◀ y ▶ cambian de tramo y ⤳ <b>Interceptar</b> corta la línea del tramo y la sigue. Al tocar la línea (o «Ruta», abajo) se abre su ventana, con lo mismo y además: ir directo al punto, invertir, perfil, alternativos, guardar, cambiar por otra y desactivar. En vuelo real, esa ventana se abre igual. Y la pausa, junto a la hora simulada.</li>
+  <li><b>En medio</b>: la vista 3D con los relojes, la planta y el perfil. El reparto se cambia arrastrando los separadores.</li>
+  <li><b>Los valores elegidos</b>: VEL, ALT, VS y RUMBO.</li>
+  <li><b>Cinco botones</b>: AP (piloto automático), Mandos (pilotas tú), Radio, Ruta y <b>☰ Más</b>. En «Más» está todo lo demás: qué se ve, relojes o pantalla digital, el tiempo acelerado, tomas y despegues, alternativos, ángel, listas de chequeo, espacios aéreos en 3D, satélite, sonidos y los <b>Ajustes</b> (avión, hora, viento, nubes, tráfico, buitres y gráficos).</li>
+  <li id="avion"><b>El avión</b> (☰ Más → Ajustes → AVIÓN): el simulador vuela con la <b>ficha de un avión de verdad</b>, de momento el <b>Aeroprakt A-32 Vixxen</b> (Rotax 912 ULS de 100 CV). La ficha tiene sus velocidades (pérdida con cada posición de flaps, Vx, Vy, mejor planeo, Vfe, Vno, Vne), su motor, la masa de vuelo (la puedes cambiar: con más peso, las velocidades de pérdida suben) y su <b>polar</b>, con un gráfico del régimen vertical según la velocidad: a ralentí limpio, con flaps 1 y con flaps 2, y a todo gas. Los datos salen del manual de vuelo del A-32 y de su distribuidor; lo que no viene ahí (la fineza, el rendimiento de la hélice…) está estimado a partir de sus prestaciones publicadas. Con la ficha, el avión vuela <b>con física</b>: al picar gana velocidad, al subir la pierde, los flaps frenan, la potencia del motor baja con la altitud, en viraje hace falta más potencia y, si vas demasiado despacio, entra en <b>pérdida</b> (aviso de voz y el morro cae). Los arcos del anemómetro se ponen con las velocidades del avión.</li>
+  <li id="bugs"><b>Los «bugs» (como en el Dynon)</b>: VEL, ALT, VS y RUMBO de la barra de arriba (las fichas negras con el número en azul, el mismo azul de los bugs) son los valores elegidos, y se ven también en la pantalla digital: la velocidad elegida (recuadro «▸ NN kt» y marca en la cinta), la altitud elegida, el régimen vertical elegido («VS NNN» y marca en el variómetro) y el rumbo elegido. Se cambian <b>en los dos sitios</b>: con los botones + y − de su ficha (de 1 en 1 kt, 10 en 10 ft, 10 en 10 ft/min y 1 en 1 grado; si lo mantienes pulsado, sigue y acelera; el + encima del −; en el teléfono, toca la ficha para que salgan), o sobre la pantalla con la <b>rueda del ratón</b> (con Mayúsculas, a saltos grandes) o <b>arrastrando</b> sobre la cinta de velocidad, la de altitud, el variómetro o la banda de rumbo; lo que cambies en uno se ve enseguida en el otro. <b>VS</b> es el régimen con el que sube o baja a la altitud elegida (sin tocarlo, el de la ruta).</li>
+  <li id="tamanos"><b>Tamaños de la ventana del simulador</b>: con la visión sintética y la planta, tres preajustes en la fila de arriba: <b>◧ vista grande</b> (la vista 3D casi entera y la planta estrecha, sin el perfil), <b>◫ equilibrado</b> y <b>◨ mapa grande</b>. Además puedes <b>arrastrar el separador ⋮</b> entre la vista y la planta (su ancho; con el teléfono en vertical, la vista va arriba y el separador ⋯ reparte el alto entre la vista y los mapas), el <b>divisor entre la planta y el perfil</b> (el perfil va siempre debajo de la planta) y el <b>tirador</b> de abajo (el alto); doble toque, vuelve al preajuste. Con la vista más alta que ancha, la franja de TAS, GS, TRK y rumbo va al pie de la vista. Se guarda aparte para el teléfono apaisado, el teléfono vertical y el ordenador. En el <b>teléfono apaisado</b> la ventana se abre a pantalla completa y compacta: todo en una fila arriba, VEL, ALT, VS y RUMBO solo con su valor (tócalo y salen su − y su +), la navegación con iconos y la ventana de los mandos más pequeña. Los valores elegidos están solo en la fila de arriba (y en la pantalla digital); en ⚙ Ajustes queda el modo de la altitud (fija o la de la ruta), el avión, la hora y el viento. Con el mando abierto, la VEL de arriba se ve atenuada: sigue siendo la elegida (la real está en la cinta de velocidad).</li>
+  <li id="choque"><b>Si chocas con el terreno</b>, el simulador ya no se queda en pausa: te sube a 1000 ft sobre el suelo, te avisa y sigues volando (sube la altitud elegida para pasar las montañas). Al poner el avión donde el suelo está más alto que tu altitud, lo sube solo. Si está en pausa, el botón ⏸/▶ parpadea en naranja; arrastrar el avión o encender el AP la quitan.</li>
+  <li id="cabina"><b>🎙 Radio y 👼 Ángel</b>, en la fila rápida: tócalos y habla. Con <b>🎙 Radio</b> transmites: la app elige la estación según dónde estés (o la eliges tú en la ventana «📻 Radio: conversación») y te contesta con voz el <b>controlador</b> o, en un campo sin torre, los <b>otros pilotos</b> del tráfico inventado; si algo de lo que has dicho está mal, el instructor te lo apunta. Con <b>👼 Ángel</b> le preguntas a tu copiloto, que también sabe lo último que se ha hablado por la radio. Los dos usan la clave de Claude del ángel.</li>
+  <li id="bugs2"><b>Los dos valores de cada bug</b>: en <b>azul</b>, la referencia (la que pones tú o, siguiendo la ruta, la suya: la altitud del tramo, la velocidad de crucero, el rumbo del tramo). Debajo, en <b>magenta («AP»)</b>, lo que el piloto automático pide en ese momento: menos velocidad para subir, la altitud de ese punto del circuito, la proa corregida por el viento… Al poner AP, el avión va a la altitud de la ruta. Si cambias ALT, manda tu valor y sale <b>«↩ RUTA»</b> con la de la ruta: tócalo para volver a ella. A la derecha de AP, una <b>miniatura de los mandos</b> enseña lo que hace con la palanca, los gases y los flaps.</li>
+  <li id="tomas"><b>🔁 Tomas y despegues</b> (para escuela): en ☰ Más. Sin crear ninguna ruta, el avión va al campo con pista más cercano y da vueltas al circuito, tocando y saliendo, por la pista que toca según el viento. Púlsalo otra vez y la siguiente toma es <b>la última</b>; una tercera, y se quita ya. Si la pista es corta, para y vuelve a salir desde la cabecera. Con <b>🕹</b> las vuelas tú: el circuito sigue de guía en la vista 3D y en el mapa, y se cantan los tramos. De cada toma se dice el régimen, los metros desde el umbral y lo que te apartas del eje; el ángel también lo sabe, por si quieres que te las comente. Si la ruta estaba activada, se desactiva.</li>
+  <li id="despegar"><b>🛫 Despegar</b>: sale en la barra cuando estás parado en un campo. Te pone en la cabecera de la pista en uso, según el viento, y despega. Con la ruta activada, sigue recto hasta 400 ft sobre el campo y luego va a ella. Con los mandos abiertos, te deja en cabecera y lo despegas tú; si lo pulsas otra vez sin haberte movido, los cierra y despega solo.</li>
+  <li id="voces"><b>🗣 Voces</b> (☰ Más → Ajustes, en el simulador, o ajustes del ángel): cada uno habla con la suya: alertas y navegación, ángel, controlador, otros pilotos y tus llamadas. Si el teléfono tiene pocas voces en español, se distinguen también por el tono; en Android se instalan más en Ajustes → Síntesis de voz. La radio suena con su soplido y su clic, y el ángel empieza con dos notas. Un <b>subtítulo</b> dice quién habla. Las alertas cortan lo que esté sonando y luego <b>sigue lo cortado</b>.</li>
+  <li id="misradios"><b>📻 Mis llamadas</b> (☰ Más → Ajustes): con el piloto automático, la app hace tus llamadas en el circuito con la fraseología correcta y tu indicativo (el de la ventana de radio); si el campo tiene torre, te contesta. Con 🕹 te tocan a ti.</li>
+  <li id="rotax"><b>Motor</b>: cuentavueltas del Rotax 912 ULS del A-32, con el arco verde hasta 5500 rpm, el amarillo hasta 5800 y la raya roja. Debajo, consumo, combustible y para cuánto da, aceite y agua. En crucero, las revoluciones y el consumo son los de la tabla del manual del avión; las temperaturas y la presión son aproximadas. El combustible se gasta: se pone en ⚙ Ajustes → COMBUSTIBLE, y sin él el motor se para.</li>
+  <li id="manga"><b>Manga de viento</b> en la vista 3D, junto a la pista: señala hacia dónde va el viento y se hincha según su fuerza. De lejos se agranda para poder leerla. Su sitio en el campo es inventado.</li>
+  <li id="terr"><b>Terreno</b>: con el piloto automático, el avión mira 4 NM por delante. Si hace falta, sube a todo gas y a Vy; si el monte está demasiado cerca, sube dando vueltas y luego sigue.</li>
+  <li id="arcos"><b>Virajes en la senda</b>: en cada punto de la ruta, las cuatro esquinas del último rectángulo rosa de un tramo se unen en arco con las del primero del siguiente. Así ves por dónde virar, y empiezas antes de llegar al punto. El piloto automático vuela ese mismo arco. En el circuito, igual.</li>
+  <li id="queseoye"><b>🔊 Radios</b> (☰ Más): para los otros aviones, el controlador, tus llamadas, las frecuencias, la navegación y el ángel eliges por separado si <b>se oye</b> y si sale el <b>cartel</b> escrito. Las alertas suenan siempre. Si no se oye a los demás, la misma ventana dice por qué. Por encima de ×5 las radios solo se escriben, en «📻 Radio: conversación».</li>
+  <li id="porpuntos"><b>📍 Por los puntos</b> (☰ Más → Ajustes): con el piloto automático se llega y se sale por los <b>puntos de notificación</b> del campo, si los tiene: los oficiales, los de openAIP y los creados por pilotos o por ti. Va al que menos rodeo hace, lo notifica por radio y desde ahí entra al circuito. En un CTR sigue la cadena de puntos. No usa los que son solo de salida o de llegada cuando no toca, los de otra pista ni los de helicópteros. Si en la ruta has puesto tú el punto, respeta tu ruta.</li>
+  <li id="juntos"><b>🤝 Volar juntos</b> (☰ Más en el simulador, o ☰ Menú): conecta tu app con la de otros, <b>sin servidor</b>. Uno toca «Invitar a alguien» y manda el código; el otro lo pega en «Tengo una invitación» y devuelve su respuesta. Os veis en el mapa, la planta, el perfil y la vista 3D, y oís las llamadas de los demás. <b>En cuanto mandes el código, vuelve a Pista Libre y déjala en pantalla</b>: en segundo plano (en WhatsApp, por ejemplo) Android la duerme y no contesta; al volver, conecta sola. Cada invitación es para una persona, y el que invita tiene que seguir conectado. Volad todos a ×1. Con datos móviles algunas conexiones no salen: probad en la misma wifi. Los compañeros reciben tu posición, tu matrícula y la dirección de internet de tu equipo. <b>En vuelo real no sirve para separarse de otros aviones.</b></li>
+  <li id="buitres3d"><b>Buitres en la vista 3D</b> (☰ Más → Ajustes → BUITRES): son inventados. Eliges cuántos hay en la zona, de 10 a 200, o «Según el día» (Día), que los saca solo si en la zona se ven buitres y a esa hora hay térmica prevista, y no suben por encima de ella. Giran en térmicas que el viento va tumbando, todos hacia el mismo lado y a distintas alturas, y al llegar arriba cruzan en línea recta a la siguiente, a 70 u 80 km/h y con un planeo de 15 a 1. Con un número salen cualquier día, para practicar. Cada uno deja una <b>estela muy fina</b>: anaranjada donde sube y azul donde baja. Juntas dibujan la térmica, que en el aire no se ve, y cómo la inclina el viento. Se quita en ⚙ Ajustes. <b>Densidad</b> (el cursor de ⚙ Ajustes): cuántos comparten cada térmica y lo separados que giran; a la izquierda van sueltos, a la derecha apiñados. El total de la zona no cambia: con menos densidad se reparten en más térmicas. <b>Estela</b>: solo los últimos segundos de cada uno (10, 20, 30 o 60; de serie, 20) y se borra sola. Sin sol no hay térmica y no salen.</li>
+  <li id="sol"><b>Hora, ocaso y luz</b>: la hora y el ocaso salen siempre abajo en el mapa y, en el simulador, también en la cabecera de su ventana. En el simulador es la hora simulada (☰ Más → Ajustes → HORA); en vuelo real, la del aparato; y sin volar, el ocaso es el del centro del mapa. En los últimos 90 minutos dice lo que falta, y la media hora final va en rojo; volando, avisa de voz media hora antes y al ponerse. La vista 3D se oscurece con la altura del sol: atardecer, crepúsculo y noche. La hora del ocaso está calculada (al nivel del mar, sin contar los montes): para volar vale la oficial. Para volver a ver de día, cambia la HORA.</li>
+  <li id="rutasim"><b>La ruta desde el simulador</b>: el botón de la ruta, en la barra de la ventana, dice cómo está. «🧭 Elegir ruta» si no hay ninguna: abre tus rutas guardadas. «▶ LERM → LESZ» si está sin activar: un toque la activa. «✓» y en magenta si está activada. Con ▾ la desactivas, la inviertes, la cambias por otra guardada o vuelves a la anterior. Es la misma ruta que la del mapa principal, donde se crean y se editan. Activarla no mueve el avión ni enciende el piloto automático; si lo llevas puesto y cambias de ruta, te pregunta antes, porque la seguirá. En tomas y despegues está apagado. A su lado, 🛬 <b>Alternativos</b>: los campos más cercanos.</li>
+  <li id="pista3d"><b>La pista en la vista 3D</b> se dibuja de lo que es según los datos del campo: el asfalto y el hormigón, lisos y con sus marcas pintadas; la hierba, la tierra, la grava o zahorra y la arena, con los bordes irregulares, manchas y rodadas, sin más pintura que el número y con mojones blancos. En cada cabecera va su número, derecho para quien aterriza por ella, con L, C o R si hay pistas paralelas. El sitio, el largo, el ancho y el tipo de suelo son los del campo; las manchas y los mojones, inventados. Si el campo no dice de qué es, sale de tierra.</li>
+  <li id="graficos"><b>Gráficos</b> (☰ Más → Ajustes → GRÁFICOS): lo que trabaja la tarjeta gráfica con la vista 3D. En «Automáticos» se aligera sola si el aparato va a tirones o si la gráfica se para, y lo recuerda una semana: primero baja la resolución y los buitres que dibuja (los más cercanos) y, si no basta, quita las nubes y los espacios aéreos en 3D. Puedes fijarlos tú en Completos, Medios o Ligeros.</li>
+  <li id="sin3d"><b>Si la vista 3D no se abre</b>: el aviso dice si ha fallado la descarga o la gráfica del navegador (WebGL), lo intenta varias veces y tiene un botón «Reintentar ahora». Si es la gráfica y no vuelve, cierra el navegador del todo y ábrelo otra vez; en el ordenador, mira también que esté activada la aceleración por hardware.</li>
+  <li id="listas"><b>✅ Listas de chequeo</b> (☰ Más en el simulador, o ☰ Menú): quince listas, de la inspección exterior a la parada, con motor y al aire y fallo de motor incluidos. Marca las que quieras usar y salen solas en su momento. Las de antes de despegar se hacen con el avión parado: hasta acabarlas no despega. Lo que el simulador sabe (flaps, combustible, temperaturas, velocidad) lo comprueba, y si no cumple te avisa. Con ✎ cambias los puntos de cada una. Siguen el manual del A-32; <b>en tu avión, usa las de su manual</b>.</li>
+  <li id="matricula"><b>Aviones y matrícula</b> (☰ Más → Ajustes → AVIÓN): Aeroprakt A-32 o Tecnam P92. En la ficha de cada uno pones su matrícula, que es la que se dice por la radio y con la que se te reconoce en el tráfico.</li>
+  <li id="flapsdesp"><b>Flaps en el despegue</b>: el piloto automático despega con flaps 1 y no los recoge hasta pasar de 300 ft sobre la pista y con velocidad. En el A-32, con más de 16 kt de viento, sin flaps.</li>
+  <li id="franjas"><b>La vista 3D manda</b>: al hacer más pequeña la ventana, las franjas negras de arriba y abajo se encogen (letra menor, botones solo con icono) para dejarle el sitio.</li>
+  <li id="planeo"><b>Hasta dónde llegas sin motor</b>: la <b>zona verde</b> alrededor del avión, en el mapa y en la planta, es a donde llegarías planeando si se parara el motor ahora. Cuenta la altura, el relieve, el viento de cada altitud según bajas, el viraje hacia cada lado y unos segundos para reaccionar, a la velocidad de mejor planeo de la ficha del avión. El borde es donde tocarías el suelo, <b>sin reserva para elegir campo ni hacer un circuito</b>: cuenta con bastante menos. No mira obstáculos ni si el terreno sirve para aterrizar. Se apaga en ☰ Menú → Ventanas → Sin motor. Los <b>círculos de rayas</b> son otra cosa: solo distancias, de 1 y 3 NM.</li>
+  <li id="unidadvel"><b>Nudos o km/h</b>: en ☰ Menú → Ventanas → Velocidad (o en ☰ Más → Ajustes, en el simulador) eliges la unidad de las velocidades del avión en toda la app: anemómetro, cinta digital, VEL, barra del GPS, ruta y ficha del avión. El viento y la radio van siempre en nudos.</li>
+  <li id="parpadeo"><b>Valores que parpadean</b>: con el piloto automático, si un valor azul (VEL, ALT, VS o RUMBO) parpadea, el avión no está siguiendo ese, sino el morado (AP): sube a su velocidad de subida, baja en el circuito, libra el terreno… Al volver al tuyo, deja de parpadear.</li>
+  <li id="iauso"><b>Gasto de la IA</b>: el botón <b>IA</b> (junto a 👼 en el mapa, y en la barra del simulador) la apaga y la enciende de un toque. Además, en la ventana del ángel (y en ⚙ Ajustes) eliges <b>Vigila sola</b>, <b>Solo si le hablo</b> o <b>Apagada</b>. Apagada no gasta nada; los avisos de tráfico, terreno y espacios siguen, porque no son IA. En el simulador no revisa por su cuenta en pausa, con el tiempo acelerado ni en tomas y despegues.</li>
+  <li id="esp3d"><b>🧊 Espacios aéreos en la vista 3D</b>: cada uno es un volumen con sus muros translúcidos, desde su suelo hasta su techo, y con el color que tiene en el mapa. Por debajo o por encima ves su suelo o su techo con una cuadrícula de 1 NM. La etiqueta dice cuál es y sus límites; con <b>⚠ y un tiempo</b>, el que vas a tocar en los próximos 2 minutos si sigues igual. Salen los que están a menos de 20 NM y a unos 2500 ft de tu altitud. Se quitan con 🧊; en ⚙ Ajustes eliges si salen los que afectan al VFR o los que tengas en Filtros. Datos de openAIP, sin NOTAM: son una ayuda, <b>confírmalos en el AIP</b>.</li>
+  <li id="nubes"><b>Nubes</b> (☰ Más → Ajustes → NUBES), en la vista 3D. «Reales» usa el METAR cercano y la previsión para la cantidad, la base y el tipo; <b>el sitio exacto de cada nube es inventado</b>, así que no sirven para decidir un vuelo. También puedes elegir un tipo para practicar, o quitarlas. Solo en el simulador.</li>
+  <li id="motor"><b>Sonido del motor</b>: botón 🔇/🔊. Cambia con las revoluciones, que dependen de los gases y la velocidad. En ⚙ Ajustes → SONIDO, el volumen del motor, el del viento y el tono. Baja solo cuando habla alguien. Solo en el simulador.</li>
+  <li><b>La traza</b> de por dónde has pasado se ve siempre, vayas con piloto automático, con el mando o sin nada: naranja en el simulador y azul en vuelo real. En «Mis vuelos» se guarda solo mientras la ruta está activada.</li>
+  <li>El <b>avión del mapa</b> apunta hacia donde va la proa en el simulador: con viento de lado se ve la deriva. En vuelo real apunta a la trayectoria, porque el GPS no sabe la proa. En la pantalla digital, el círculo verde con alas marca hacia dónde vas de verdad.</li>
+  <li id="trafsim"><b>🛩 Tráfico inventado</b>: en ⚙ Ajustes eliges cuántos aviones, de 0 a 20. Se reparten a unas 10 NM y cada uno tiene su velocidad, su rumbo y una intención al azar: <b>llega a aterrizar, sale, da vueltas al circuito, va de travesía o está de maniobras</b>. Cuando uno se va, entra otro. Lo dicen por la radio de su campo, y todo queda escrito en la ventana «Radio: conversación»; a ×10 y ×20, solo escrito. Salen en los mapas y dan los mismos avisos que los reales, que mientras tanto no se ven. En la <b>vista 3D</b> son un avioncito en su sitio, orientado hacia donde va, a menos de 7 NM y si no hay un monte delante, con su matrícula, los cientos de pies por encima o por debajo de ti y las millas. La etiqueta se quita en ⚙ Ajustes, para practicar a buscarlos.</li>
+  <li id="interceptar"><b>⤳ Interceptar</b>, en la misma barra: sin él, vas directo al punto aunque estés separado de la línea del tramo. Con él, la cortas a <b>45°</b> (a 60° si a 45° no da tiempo), entras en ella sin pasarte y la sigues, también en los tramos siguientes. El cartel dice el rumbo y a qué distancia la coges. También en vertical: el avión va a la altitud del tramo, y el cartel dice cuántos pies te faltan y a qué distancia la coges. Otro toque, y vuelves a ir directo al punto. En vuelo real te da el rumbo sobre el suelo que debes llevar.</li>
+  <li id="invertir"><b>⇄ Invertir</b>, en la barra de navegación (también en la ventana del simulador), da la vuelta a la ruta en vuelo: vas hacia el punto que acabas de dejar.</li>
+  <li id="mando"><b>¿Y sin piloto automático?</b> El avión mantiene el <b>rumbo, la altitud y la velocidad</b> de la fila rápida (RUMBO, ALT y VEL con − / +), moviendo él los gases: vira hacia el rumbo elegido a 3°/s y sube o baja a la altitud elegida. Si para subir no hay potencia, sube lo que puede sin perder velocidad; al subir mucho, va a Vy. El AP, además, sigue la ruta activada corrigiendo la deriva.</li>
+  <li><b>🕹 Mando manual</b>: lo pilotas tú, con <b>mando, gases y flaps</b>. Se abre la ventana <b>«🕹 Mandos»</b>, que va aparte: la mueves donde quieras, la <b>agrandas o achicas desde sus esquinas</b> (los mandos crecen con ella), la cierras con la ✕ (vuelve con 🕹 o con ☰ Menú → Ventanas; mientras, sigues con el teclado). Lleva una bola: <b>a los lados alabea</b> (hasta 30°) y vira; <b>arriba pica</b>: el avión acelera y baja; <b>abajo tira</b>: frena y sube (y, si te pasas, entra en pérdida). Como en el avión de verdad, el mando elige la velocidad y los <b>gases</b> deciden si a esa velocidad subes, vas en llano o bajas. Al soltar la bola, el avión vuelve a la velocidad a la que está <b>compensado</b> (al abrir el mando, la que llevabas). La cambias con el <b>compensador</b>: <span class="b">+ veloc.</span> (morro ▼) la sube y <span class="b">− veloc.</span> (morro ▲) la baja, 1 kt por toque o seguido si lo mantienes pulsado; en medio ves a cuánto está compensado. Junto a la bola: la palanca de <b>gases</b> y los <b>flaps</b> (▾ bajar, ▴ subir; no deja bajarlos por encima de su velocidad máxima). Con el mando también <b>despegas</b> (gases a fondo y tira al llegar a la velocidad de rotación) y <b>aterrizas</b> en cualquier campo: si tocas el suelo fuera de un campo o muy fuerte, es un choque (te sube 500 ft y pone la pausa). En el PC: <b>ratón</b> o <b>flechas</b> para el mando, <b>+ / −</b> (o Re Pág / Av Pág) para los gases, <b>F</b> baja flaps, <b>Mayús + F</b> los sube y <b>T</b> compensa a más velocidad y <b>Mayús + T</b> a menos. En el teléfono, además de con el dedo, con <span class="b">📱 Inclinar</span>: <b>gíralo como un volante</b> para virar y <b>la parte de arriba hacia fuera</b> para bajar (hacia ti, para subir); el centro es la posición en que lo tengas al pulsarlo; si en tu aparato vira al revés, <span class="b">⇄</span> invierte izquierda y derecha. Pulsar AP cierra el mando, y 🕹 otra vez también.</li>
+  <li id="svs"><b>Visión sintética</b> (como en las cabinas de cristal): todo va encima de la vista 3D del terreno.
+    Con 🖥, el PFD sin fondo: cintas de velocidad y altitud en los bordes, escala de cabeceo y alabeo, rumbo abajo. La cámara mira donde apunta el morro y su campo de visión está calculado para que el horizonte y la escala de cabeceo del PFD coincidan con el terreno (también en los virajes).
+    Con 🕰, los seis relojes en una fila al pie, como el panel bajo el parabrisas.
+    Arriba, en una franja oscura, el estado de la ruta y los datos de navegación (punto al que vas, distancia, rumbo, ETE/ETA, desvío). Abajo, como las teclas de una pantalla de cabina, los botones (Al punto, Tramo, Perfil, Desactivar ruta, Alternativos) y la radio.
+    Con 🏔🗺, al lado (en el móvil, debajo) van el <b>mapa en planta</b> y el <b>perfil vertical</b>. La planta es una <b>copia en directo del mapa principal</b>, con el norte arriba: el mismo fondo, espacios aéreos, campos y nombres, ruta, rutas VFR, techos, tráfico, meteo… (lo que tengas activado en Filtros), con su propio <b>zoom</b> (rueda, dos dedos, + / −) y <b>desplazamiento</b> (arrastrar); <span class="b">⌖</span> vuelve a seguir al avión (al moverla a mano deja de seguirlo). El botón de la <b>orientación</b> cambia entre <span class="b">N↑</span> norte arriba, <span class="b">TRK↑</span> rumbo arriba (tu trayectoria) y <span class="b">DTK↑</span> ruta arriba (el rumbo del tramo activo); girada, el avión va abajo para ver más por delante, los nombres se giran para leerse derechos y una flecha roja marca el norte. Como en el mapa principal, puedes <b>arrastrar el avión</b> del simulador en la planta para ponerlo donde quieras. Los rótulos de los tramos y las flechas de viento de la ruta se ponen según su propio zoom (más juntas al acercar, menos al alejar), sin amontonarse. El perfil es el mismo mini perfil del mapa, con sus espacios aéreos, zoom, desplazamiento y botones.</li>
+  <li><b>Navegación</b>: con ⏲ o 🧭, el estado de la ruta y la barra del GPS van debajo, dentro de la ventana. Al salir del simulador vuelven a su sitio.</li>
+  <li><b>⚙ Ajustes</b>: una hoja que tapa la cabina mientras configuras: velocidad, altitud (fija o la de la ruta), rumbo, hora, viento, turbulencia y ritmo, velocidad de la simulación, al centro, salir y, plegados, los ajustes de los relojes (altímetro, instructor, velocidades del avión). «Hecho ✓» vuelve a la cabina.</li>
+  <li><b>En el móvil</b>, la ventana va en la mitad de abajo (arriba se sigue viendo el mapa; dentro se desplaza con el dedo): la visión sintética con los datos arriba y, desplazando, los botones, el mapa en planta y el perfil. ⚙ Ajustes se abre a pantalla completa, y el mini perfil se minimiza al abrir el simulador.</li>
+</ul>
+<ul>
+  <li><b>Arrastra el avión</b> a donde quieras que esté (o pulsa <span class="b">⌖ Al centro</span> para ponerlo en el centro del mapa).</li>
+  <li>Dale <b>VEL</b> (velocidad del avión), <b>ALT</b> (altitud) y <b>RUMBO</b> (de la proa) con − / + o escribiendo el número. El avión vuela solo, gira al rumbo nuevo a 3° por segundo (viraje estándar) y sube o baja a los régimenes de la ruta (500 ft/min por defecto).</li>
+  <li><b>ALT «Fija»</b>: la que pongas. <b>ALT «La de la ruta»</b>: sigue la altitud planificada de la ruta, con sus subidas y bajadas (como en el perfil vertical); si ya vas más alto que la línea de subida, no baja. Sube con el régimen que haga falta para ir pegado a la línea a tu velocidad sobre el suelo, y nunca baja de 500 ft sobre el relieve de las 5 NM siguientes (si la línea planificada pasa demasiado cerca del terreno, te avisa y sube antes).</li>
+  <li><b>HORA</b>: la hora simulada (fecha y hora; «Ahora» la pone en la actual). Avanza con la simulación y es la que usan el viento previsto, la ETA y la meteo y los buitres «cuando llegues».</li>
+  <li><b>VIENTO</b>: <b>sin viento</b>, <b>manual</b> (de dónde viene y cuántos nudos) o <b>el previsto (real)</b> en ese sitio, a esa altitud y a la hora simulada (Open-Meteo; hace falta internet).
+    Con viento, el avión deriva: el panel dice la trayectoria (TRK), la velocidad sobre el suelo (GS) y la deriva, y el cartel del GPS da esos valores, como un GPS de verdad.</li>
+  <li><span class="b">Piloto auto</span>: con la ruta activada, pone rumbo solo al punto al que vas (corrigiendo la deriva del viento) y la sigue punto a punto.</li>
+  <li id="circuito"><b>Llegada y aterrizaje: el circuito</b>. Con el piloto automático, a unas 8 NM del aeródromo de destino <b>elige la pista según el viento</b> (la que más viento de cara tiene; sin viento, la más larga) y monta el <b>circuito de tráfico</b> por el lado y a la altura del campo. En su ficha, en «Pistas», están el <b>lado de cada cabecera</b> (izquierda o derecha), la <b>altura del circuito</b> y la de <b>cruce sobre el campo</b>: si faltan o están mal, ponlos tú (se guardan en el dispositivo, y «Proponerlo para todos» los manda al proyecto). Sin datos: por la izquierda, a 1000 ft sobre el campo y cruzando 500 ft más alto. Compruébalo siempre en la carta del campo:
+    si llegas por el lado del circuito, <b>entrada a 45°</b> al tramo de viento en cola; si llegas por el <b>lado contrario</b>, cruza el campo por el centro <b>por encima del circuito</b>, pasa el viento en cola, baja por fuera, da la vuelta y entra a 45° al viento en cola, ya a la altura del circuito; y si ya vienes alineado con la pista, <b>directo a final</b>.
+    Luego <b>viento en cola</b> (a 0,8 NM de la pista), al través del umbral reduce y saca flaps 1, <b>base</b> y <b>final</b> con todo el flap, siguiendo una senda hasta el punto de toma, con las velocidades de la ficha (en el A-32: 70 kt en viento en cola, 60 en base, 52 en final y 49 sobre el umbral, más la mitad de las rachas), corrigiendo la deriva con el viento cruzado.
+    A 15 ft recoge (gases a ralentí), toma y <b>frena por la pista</b> hasta pararse; entonces desactiva la ruta y guarda el vuelo. Si por debajo de 300 ft va muy alto, muy bajo, rápido, lento o fuera del eje: <b>motor y al aire</b> y otra vuelta al circuito.
+    El circuito sale en el mapa (línea magenta discontinua) y, en la vista 3D, la <b>senda de puertas</b> magenta pasa a ser la del circuito (puertas más pequeñas y más seguidas) y se dibuja la <b>pista</b> de destino. La voz va diciendo cada tramo; VEL y ALT muestran lo que pide el circuito en cada momento.
+    Parado en un campo, para volver a volar <b>dale velocidad</b> (VEL +): despega por la pista a todo gas, rota y sube a Vy.</li>
+  <li><b>⏩ Acelerar</b>: en la barra del simulador, ×1, ×2, ×5, ×10 o ×20. <span class="b">⏸ Pausa</span> lo detiene. Tocando «🕹 Simulador» pliegas el panel.</li>
+  <li>Todo lo demás (ruta activada, avisos por voz, tráfico, mini perfil) funciona igual que con el GPS. <span class="b">✕ Salir</span> vuelve al GPS real.</li>
+</ul>
+<h3 id="relojes">Los relojes: clásicos o digitales (solo en el simulador)</h3>
+<p>Para la escuela: en el panel del simulador, <span class="b">⏲ Relojes</span> abre los seis instrumentos clásicos del avión simulado.
+<b>Solo salen en el simulador</b>, porque ahí los datos son los del avión simulado y son exactos; con el GPS real no se pueden ver (el teléfono no mide el aire ni la presión, y unos relojes falsos serían peligrosos).</p>
+<ul>
+  <li><b>Anemómetro</b> (IAS, la velocidad del avión corregida por la altitud) con los arcos de tu avión: blanco (de Vs0 a Vfe), verde (de Vs1 a Vno), amarillo (de Vno a Vne) y raya roja (Vne). Las velocidades se cambian en «Velocidades de tu avión».</li>
+  <li><b>Horizonte artificial</b>: se inclina en los virajes (alabeo del viraje a la velocidad que llevas) y cabecea al subir o bajar.</li>
+  <li><b>Altímetro</b> de tres agujas (centenas, miles y decenas de miles de pies) con <b>ventanilla de QNH</b>. El simulador tiene su <b>QNH del día</b> (el del METAR más cercano, o el que ponga el instructor).
+    Si lo calas mal, el altímetro marca mal, unos 27 ft por cada hPa, como en el avión: con − / + cambias el calado, <span class="b">1013 STD</span> cala la presión estándar (para volar en niveles de vuelo) y
+    <span class="b">QNH del día</span> lo deja bien. Con un calado distinto del QNH del día (y que no sea 1013), la ventanilla se pone ámbar.</li>
+  <li><b>Coordinador de virajes</b>: el avioncito se inclina con el ritmo de viraje; en la marca, viraje estándar (3° por segundo, 360° en 2 minutos). En el simulador la bola va centrada (vuelo coordinado), salvo con turbulencia.</li>
+  <li><b>Direccional</b>: el rumbo, con la marca naranja en el rumbo elegido y, con la ruta activada, una flecha rosa hacia el punto al que vas. Rumbos verdaderos.</li>
+  <li><b>Variómetro</b>: lo que subes o bajas, en cientos de pies por minuto.</li>
+</ul>
+<p id="pfd">Arriba del panel eliges <span class="b">🕰 Clásicos</span> (los seis relojes) o <span class="b">🖥 Digital (PFD)</span>: una <b>pantalla de vuelo digital</b> como la de las cabinas modernas («de cristal»).
+Lleva el <b>horizonte</b> a todo el fondo con la escala de cabeceo y la de alabeo arriba; a la izquierda la <b>cinta de velocidad</b> (IAS) con las franjas de colores de tu avión; a la derecha la <b>cinta de altitud</b>,
+con la altitud seleccionada arriba (en cian, o «RUTA» si sigue la de la ruta) y el <b>calado del altímetro</b> abajo (ámbar si no coincide con el QNH del día), y el <b>variómetro</b> al lado.
+Abajo, la <b>cinta de rumbo</b> con el rumbo elegido (marca cian), la derrota real con el viento (rombo rosa) y el rumbo al punto al que vas (triángulo rosa); a los lados, TAS, GS, derrota y el <b>viento</b> con una flecha relativa al morro.
+Arriba del todo, el punto al que vas con su rumbo y distancia.</p>
+<p id="fichas"><b>📘 Fichas de escuela</b>: <b>toca cualquier instrumento</b> (un reloj, o una zona del PFD: cintas, horizonte, variómetro, rumbo o datos de abajo) y sale su ficha:
+qué mide, cómo funciona, cómo se lee, sus errores y trampas (pitot y estática obstruidos, «de alta a baja, ojo abajo», el retraso del variómetro, la bola…) y algo para practicar en el simulador.
+Al pie, dónde ampliarlo en los manuales de la FAA (<i>Pilot's Handbook of Aeronautical Knowledge</i>, capítulo 8, e <i>Instrument Flying Handbook</i>, capítulo 5), que son de dominio público y en inglés.</p>
+<p><b>Para el instructor</b> (plegado, para que el alumno no lo vea): la altitud verdadera y lo que marca el altímetro, el error del calado, y el QNH del día, que se puede cambiar para practicar.
+En el móvil, al abrir los relojes se pliega el panel del simulador (tócalo para volver a abrirlo). El panel se minimiza y se mueve como los demás.</p>
+<h3 id="vista3d">Vista 3D (simulador y vuelo real)</h3>
+<p><b>En vuelo real</b> (modo vuelo con el GPS, sin simular), el botón <span class="b">3D</span> abre <b>la misma ventana que la del simulador</b> («🏔 Visión sintética»), con las mismas opciones (vistas 🏔🗺 / 🏔 / relojes, tamaños ◧ ◫ ◨, separadores, planta y perfil, relojes 🖥/🕰, 🛰 satélite, pantalla completa y la franja de navegación), pero con <b>tus datos reales</b>; solo faltan los mandos del simulador (VEL, ALT, VS, RUMBO, AP, mando y pausa).
+El rótulo dice <b>«GPS · DATOS REALES»</b> y lo que no viene de instrumentos del avión va en <b>ámbar</b>: la velocidad es la del GPS sobre el suelo, <b>no la del pitot</b>
+(«GS·GPS» en la cinta del PFD, «GPS» en el anemómetro clásico; con viento de cara marcará menos que tu anemómetro), la altitud es la del GPS, <b>sin QNH</b> («ALT GPS»),
+y el alabeo y el cabeceo se estiman con el viraje y el régimen (el teléfono no sabe la actitud del avión). Se abre a mano en cada vuelo. Orientativo: no para navegar.</p>
+<p>En el panel del simulador, <span class="b">🏔 Vista 3D</span> abre la <b>vista desde la cabina</b> del avión simulado: el relieve real en 3D con el mapa encima, la <b>senda en el cielo</b> (puertas magenta de 200 × 80 m cada 0,4 NM en las próximas 10 NM, a la altitud planificada de cada tramo: si pasas por dentro, vas en ruta y a la altitud prevista; en el suelo queda solo su sombra, una línea rosa fina; si estás a más de 1 NM de la ruta, las puertas salen de tu avión hacia el punto al que vas, para que veas por dónde volver) con los puntos numerados,
+los <b>aeródromos</b> de alrededor con su nombre y el cielo. Se mueve con el avión: posición, altitud, rumbo, y se inclina en los virajes y al subir o bajar.
+Encima va un <b>visor (HUD)</b> en verde: rumbo arriba, velocidad (IAS) a la izquierda, altitud y régimen a la derecha, el símbolo del avión en el centro y, con la ruta activada, el punto al que vas con su rumbo y distancia.</p>
+<ul>
+  <li>Sirve para <b>reconocer el terreno y los puntos de la ruta</b> antes de volarla: cómo se ven las sierras, los valles, los pueblos y los campos desde tu altitud.</li>
+  <li><span class="b">⛶</span> la pone a <b>pantalla completa</b> (y otra vez para volver). Se mueve como los demás paneles; en el móvil, al abrirla se pliega el panel del simulador.</li>
+  <li id="cabina"><span class="b">🎛 Cabina</span>: bajo la ventana aparece el <b>panel de la cabina</b>: los instrumentos (🕰 clásicos o 🖥 digital, los mismos del panel de relojes, que se «mudan» a la vista mientras esté en modo cabina) y dos <b>mapas pequeños</b> de referencia:
+    en <b>planta</b>, con el rumbo arriba, el avión abajo en el centro, la ruta, sus puntos y los aeródromos cercanos (tócalo para cambiar la escala: 5, 10, 20 o 40 NM), y en <b>perfil</b>, 40 NM de la ruta alrededor del avión (8 por detrás y 32 por delante) con el relieve, los espacios aéreos, la altitud planificada y tu avión. Se ve en la ventana normal y a pantalla completa.</li>
+  <li><span class="b">🛰 Satélite</span> / <span class="b">🗺 Mapa</span>: el suelo con la <b>ortofoto PNOA</b> del Instituto Geográfico Nacional (imagen aérea de toda España, como se ve desde el avión) o con el mapa de OpenStreetMap. Se recuerda la elección.</li>
+  <li>Hace falta <b>internet</b> (relieve de Terrain Tiles de AWS y ortofoto del IGN o mapa de OpenStreetMap) y un móvil con gráficos 3D (WebGL). La primera vez tarda un poco en cargar.</li>
+  <li>Solo existe en el simulador: es una herramienta de escuela, no un instrumento para volar.</li>
+</ul>
+<h3 id="turbulencia">Turbulencia ficticia (simulador)</h3>
+<p>En el panel del simulador, dos reguladores: <span class="b">TURBULENCIA</span>, la intensidad de 0 a 100 % (hasta 30 % ligera, hasta 65 % moderada, más, fuerte), y <span class="b">RITMO</span>, la <b>constante de tiempo</b> de 1 a 10 s (de ¼ en ¼): cuánto dura cada meneo (con más segundos, el movimiento es más lento y tendido; por defecto 4 s). Es <b>solo visual</b>, para que los instrumentos parezcan más reales:
+sacude los relojes (o el PFD) y la vista 3D, sobre todo en alabeo (hasta ±12° al 100 %) y algo en cabeceo, con el sube y baja limitado a ±0,12 g: el horizonte se balancea, la aguja de velocidad y la de altitud tiemblan, el variómetro sube y baja, el rumbo oscila y la bola se descentra un poco.
+La trayectoria del avión simulado no cambia. No hay turbulencia en pausa ni parado en tierra. Sirve para practicar a leer los instrumentos «de media», como en el aire movido.</p>
+<p>En el <b>perfil vertical grande</b> (botón <span class="b">Perfil</span>) también se ve tu avión: un punto naranja con una raya, a tu altitud GPS y con lo que vas por encima o por debajo de la altitud planificada.</p>
+<h3 id="vuelos">Vuelos grabados</h3>
+<p>En modo vuelo, <b>mientras la ruta está activada, el vuelo se graba solo</b> (el cartel del GPS dice <b>● REC</b>): tu track con la posición, la altitud GPS, la velocidad y la hora,
+cada pocos segundos. Se guarda en el dispositivo sobre la marcha: si se cierra la app y vuelves con la ruta aún activada, sigue el mismo vuelo.
+Al desactivar la ruta o terminar el vuelo te dice lo que has volado. Los vuelos del simulador también se graban (marcados como «simulado»).</p>
+<p>En <span class="b">✈ Mis vuelos</span> (en Filtros, en «Mis rutas» y en el cartel de la ruta cuando no hay ninguna) los tienes todos (los 30 últimos): <span class="b">Ver</span> los dibuja en el mapa
+(verde la salida, rojo el final), <span class="b">GPX</span> exporta el track con la ruta planificada (para SkyDemon, Google Earth…) y 🗑 lo borra.</p>
+<p class="warn">La altitud GPS no es la altitud del altímetro. Úsalo como apoyo, nunca como medio principal de navegación.</p>
+
+<h3 id="angel">👼 Ángel de la guarda (asistente con IA)</h3>
+<p>El botón <span class="b">👼 Ángel</span> (arriba a la izquierda del mapa) abre un <b>asistente con inteligencia artificial</b> (Claude, de Anthropic) que ve lo mismo que la app:
+tu ruta, tu posición, la meteo (METAR y TAF), los aeródromos con sus pistas y frecuencias, los espacios aéreos, los NOTAM, los alternativos, el tráfico cercano y el relieve. Le preguntas lo que quieras, escrito o con el 🎤 micrófono.</p>
+<ul>
+  <li><b>En tierra</b>: te ayuda a preparar el vuelo (briefing de la ruta, meteo, espacios que cruzas y con quién hablar, NOTAM…).</li>
+  <li><b>En vuelo</b> (modo GPS): es tu «carabina». Con <i>Vigilar</i> activado revisa la situación <b>cada 5 minutos</b> y además cuando <b>entras en un espacio aéreo</b>, <b>cambias de tramo</b> o tienes <b>relieve a menos de 500 ft</b> por debajo en las próximas millas.
+  Si no hay nada que contar se calla; si lo hay, te lo dice por escrito y <b>en voz alta</b>. Las alarmas de la app (tráfico, relieve…) siguen funcionando igual, con o sin ángel.</li>
+  <li><b>En el simulador</b>: hace de <b>instructor</b>: te explica, te pregunta y te corrige.</li>
+  <li><b>Habla se vea o no su ventana</b>: puedes tenerla cerrada. Un aviso suyo no abre ni cierra ninguna ventana; si no la tienes a la vista, sale un cartel corto y el botón <span class="b">👼 Ángel (1)</span> cuenta los avisos sin leer. La voz se quita en ⚙ Ajustes → Avisos por voz.</li>
+  <li><b>Conversación más grande</b>: <span class="b">⛶</span>, en la cabecera, la abre a toda la altura de la pantalla. O arrastra el <b>tirador</b> que hay justo debajo del texto (en el teléfono, justo encima) para darle más o menos alto; se recuerda, y con doble toque vuelve al de siempre. Si agrandas la ventana entera desde una esquina, el texto la llena.</li>
+</ul>
+<p><b>Tu clave de la API</b>: cada usuario pone la suya. Créala en <a href="https://console.anthropic.com/">console.anthropic.com</a> (<i>API keys</i>; hay que cargar saldo) y escríbela en el panel del ángel, en <span class="b">⚙ Ajustes</span>.
+Se guarda <b>solo en tu dispositivo</b> y solo se envía a Anthropic; con <i>Borrar</i> la quitas. <b>No la compartas</b> ni la pegues en otros sitios.</p>
+<ul>
+  <li><b>Modelo</b>: Opus (el más listo, por defecto), Sonnet (más barato) o Haiku (el más barato). Si el modelo elegido está saturado, Anthropic usa otro automáticamente.</li>
+  <li><b>Coste</b>: lo pagas tú en tu cuenta de Anthropic. En Ajustes ves una <b>estimación</b> de lo gastado. En vuelo con la vigilancia activada son unas 12 consultas por hora (más si hay muchos cambios).</li>
+  <li><b>Privacidad</b>: la primera vez te explica qué se envía y tienes que aceptarlo. Se envía tu pregunta y un resumen de la situación (posición, altitud, rumbo, velocidad, ruta y los datos que consulte); nada más. En Ajustes, «Qué datos se envían» lo repite.</li>
+  <li>Necesita <b>internet</b>: en vuelo, sin cobertura, no contesta (y la app te lo dice).</li>
+</ul>
+<p class="warn">El ángel es una <b>ayuda</b>, no un instrumento ni un instructor certificado: puede equivocarse. <b>Tú eres el piloto al mando</b>: primero vuela el avión, mira fuera y comprueba siempre con las fuentes oficiales.</p>
+<h3 id="radio">📻 Radio</h3>
+<p>Ayudas para usar la radio, sin IA y sin conexión: salen de los datos de la app (frecuencias de los campos y de los espacios aéreos). El botón <span class="b">📻 Radio</span> está en el panel de la ruta y, en vuelo o en el simulador, en la barra del GPS. Tiene cinco pestañas:</p>
+<p id="radiowin"><b>Ventana «📻 Radio: conversación»</b>: todo lo que se habla en la app, con su hora: lo que dices tú, lo que te contesta el controlador virtual, los ejercicios de colación, los avisos de radio y los cambios de frecuencia. Se abre en <span class="b">☰ Menú → Ventanas</span> o con <span class="b">🗔 Conversación</span>, en la cabecera de la radio, y se puede dejar abierta mientras vuelas, también con el simulador a pantalla completa. Si la cierras, se sigue guardando hasta que cierres la app. No es la radio del avión: la app no la oye.</p>
+<ul>
+  <li><b>🗺 Plan</b>: el <b>plan de radio de la ruta</b>, en orden: las frecuencias del campo de salida, cada espacio aéreo con frecuencia en el que entras a la altitud de cada tramo (con la milla en la que entras, <b>dónde llamar</b>, unas 5 NM antes, y si pide <b>autorización</b>, <b>contacto</b> o solo escucha) y las del campo de llegada. También va en el texto de «Copiar la ruta».</li>
+  <li><b>🎙 Llamadas</b>: las <b>llamadas ya rellenadas</b> con tu indicativo (la matrícula), tu avión, tu posición respecto al punto VFR o al campo más cercano, tu altitud y la estación: primera llamada, cruzar un espacio controlado, notificar posición, llegada y salida de un campo con torre o AFIS, llegada (con el circuito: viento en cola, base, final, pista libre) y salida de un campo sin control (autoinformación), dejar la frecuencia, y MAYDAY, PAN PAN y fallo de radio.
+    En <b>español o inglés</b> (ES/EN), con 🔊 para oír cómo suenan. Las frases del controlador salen en gris, como ejemplo, con la colación que tocaría. En amarillo, lo que tienes que completar tú. Sin GPS, la posición y la altitud son de ejemplo (unas millas antes de entrar, o 10 NM antes del destino).</li>
+  <li id="radioesc"><b>🎓 Ejercicios</b> (escuela):
+    <ul>
+      <li><b>🗣 Colación</b>: la app te dice en voz alta una instrucción del controlador, con valores al azar (QNH, código, frecuencia, rumbo, altitud, pista, puntos VFR de tu ruta…), y tú la <b>colacionas</b> con el 🎤 o escribiéndola, terminando con tu indicativo. Te marca lo que has repetido bien, lo que falta y cuál era la colación correcta.
+        Tres niveles (básico: un dato; medio: pista, aterrizar, despegar, notificar; avanzado: autorizaciones de cruce y de circuito), en español o en inglés (el idioma de la pestaña Llamadas). Puedes ver el texto de la instrucción o practicar solo de oído. Los números se pueden decir dígito a dígito («uno cero uno ocho») o enteros.</li>
+      <li><b>💡 Señales luminosas</b>: una luz de la torre (verde, roja o blanca, fija o intermitente, o una bengala roja), en el aire o en tierra, y eliges qué significa.</li>
+      <li><b>📵 Fallo de radio</b>: la barra del GPS pasa a decir <b>SIN RADIO</b> y lo resuelves paso a paso: qué compruebas primero, qué código pones, qué haces en condiciones visuales, transmitir a ciegas y qué te dice la torre con luces. Con <b>Fallo sorpresa</b>, salta solo en el simulador entre 2 y 8 minutos después.</li>
+    </ul>
+    Lleva la cuenta de tus aciertos en el dispositivo. El 🎤 usa el reconocimiento de voz del teléfono (en la APK, la ventanita de Google «Habla ahora»; en el navegador, el de Chrome); si no hay, se escribe.</li>
+  <li><b>✍ Bloc</b>: casillas grandes para apuntar el <b>QNH</b>, la letra del <b>ATIS</b>, el <b>código del transpondedor</b>, la pista y la frecuencia, y la autorización tal cual te la dan. «Anotar» lo guarda con la hora. El QNH, el ATIS y el código pasan a las llamadas.</li>
+  <li><b>📘 Chuleta</b>: el alfabeto, cómo se dicen los números, <b>qué se colaciona siempre</b>, palabras clave, códigos del transpondedor (7000, 7700, 7600, 7500), 121.500, el <b>procedimiento de fallo de radio</b> y las <b>señales luminosas de la torre</b>.</li>
+</ul>
+<p><b>En vuelo y en el simulador</b>, la barra del GPS lleva la <b>frecuencia activa</b> (la del espacio en el que estás o, cerca de un campo y bajo, la del campo) y la <b>siguiente</b>, con las millas que faltan. Con la ruta activada, la siguiente es la del próximo espacio de la ruta o la del destino; sin ruta, la del espacio que tienes delante según tu derrota.
+Unos 4 minutos antes de entrar (5 NM como mínimo) y a 10 NM del destino te <b>avisa</b> con un cartel bajo la barra y en voz alta (la voz se quita en la pestaña Plan).
+<p id="tamventanas"><b>Tamaño de las ventanas:</b> todas se agrandan o se achican arrastrando <b>cualquiera de sus cuatro esquinas</b> (con el ratón, el cursor cambia a ⤡ en la esquina; abajo se ven dos pequeñas marcas).
+La esquina de enfrente se queda quieta. Si en la esquina hay un botón (el ✕), se agarra por su borde exterior. Las ventanas de la columna de la derecha (barra del GPS, ángel…) comparten el ancho de la columna.
+El tamaño se recuerda en el dispositivo; <b>doble toque o doble clic en una esquina</b> la devuelve a su tamaño original (y <span class="b">☰ Menú → Ventanas → A su sitio</span> devuelve todas a su sitio y tamaño).</p>
+<p id="ventanas"><b>Ventanas:</b> todas las ventanas sobre el mapa se mueven arrastrándolas (con el ratón, desde cualquier sitio que no sea un botón; con el dedo, por la cabecera <b>o por cualquiera de sus bordes</b>: abajo, a la izquierda o a la derecha, por si la cabecera se queda fuera de la pantalla; doble toque para devolverlas a su sitio), se <b>cierran todas igual: con la ✕ redonda de arriba a la derecha</b> (o con Esc en el ordenador). El botón <span class="b">☰ Menú → Ventanas</span> (arriba a la izquierda) enseña <b>siempre la lista completa</b>: cada una <b>Abierta</b>, <b>Mínima</b> u <b>Oculta</b>. Las que en ese momento no se pueden abrir salen <b>en gris, con el motivo</b> (por ejemplo, los mandos sin el simulador en marcha). Abajo, para las que ya están en marcha: «Mostrar ocultas», «Ocultar todas» y «A su sitio». Ocultar no apaga nada (el GPS o el simulador siguen); relojes y vista 3D se cierran y vuelven con su botón.</p>
+<p id="radioia"><b>Con IA</b> (usa la clave del <a href="#angel">ángel</a>; sin ella, las pestañas te llevan a ⚙ Ajustes):</p>
+<ul>
+  <li><b>🎙 Llamadas → ¿Qué digo?</b>: le cuentas (o dictas) la situación y te escribe la llamada exacta para la estación que toca, con tu indicativo, posición y altitud, y lo que conviene tener a mano antes de llamar.</li>
+  <li><b>🎙 Llamadas → ¿Qué me ha dicho?</b>: escribes o dictas lo que has oído, aunque sea a medias, y te explica qué significa, la <b>colación</b> que tienes que decir y lo que no te han dado (para pedirlo).</li>
+  <li><b>🎓 Ejercicios → 🎧 Controlador (IA)</b>: un controlador virtual para practicar una conversación entera con las estaciones de tu ruta (salida, cruce, llegada), en español o en inglés, de viva voz. Responde como un controlador, con instrucciones realistas, y al final <b>Evaluar</b> te da nota y qué mejorar.</li>
+</ul>
+<p class="warn">Las frecuencias vienen de openAIP y de las fuentes de cada campo y pueden estar incompletas o desfasadas: compruébalas en el AIP y en los NOTAM. Las frases son orientativas: manda lo que diga el controlador y tu formación.</p>
+<h2 id="trafico">14. Tráfico en vivo</h2>
+<p>El botón <span class="b">Tráfico</span> del mapa (azul) muestra las otras aeronaves que están volando en la zona que ves, y se actualiza cada 10 segundos.
+Cada una lleva un icono orientado según su rumbo y, al acercar el mapa, su indicativo o matrícula y su altitud (en pies o nivel de vuelo; ↑ sube, ↓ baja).
+Tócala para ver tipo, velocidad, rumbo, régimen de subida o bajada, código de transpondedor y de qué fuente viene. Las que declaran una emergencia
+(transpondedor 7500, 7600 o 7700) salen en rojo.</p>
+<p>Los datos vienen de redes abiertas de receptores de aficionados:</p>
+<ul>
+  <li><b>ADS-B</b> (<a href="https://adsb.fi">adsb.fi</a> y, si no responde, <a href="https://adsb.lol">adsb.lol</a>): los aviones con transpondedor ADS-B, de los comerciales a muchos de aviación general. <b>Solo en la app de Android</b>: estos servicios no permiten que una página web les pida datos. En la web se intenta con OpenSky, que no siempre responde.</li>
+  <li><b>OGN</b> (<a href="https://www.glidernet.org">Open Glider Network</a>): la gran red abierta de los ULM, planeadores y parapentes. Sus receptores recogen FLARM, FANET (Skytraxx y otros varios), ADS-L (el nuevo estándar europeo para aviación ligera), PilotAware y los emisores OGN. Funciona en la web y en la app. Los equipos que piden no ser identificados salen sin matrícula.</li>
+  <li><b>SkyLines</b> (<a href="https://skylines.aero">skylines.aero</a>, de código abierto): los pilotos, sobre todo de planeador, que comparten su vuelo en vivo desde la app de navegación. Solo en la app de Android.</li>
+  <li><b>SafeSky</b> (<a href="https://www.safesky.app">safesky.app</a>): la app que usan muchos pilotos de ULM, parapente y aviación general para verse entre ellos, más sus receptores de ADS-B, FLARM y FANET. Su API exige una clave que se pide a SafeSky (sales@safesky.app). Si la tienes, ponla en Filtros → «Tráfico en vivo» → «Clave de la API de SafeSky»: se guarda solo en tu teléfono. Solo en la app de Android.</li>
+</ul>
+<p>En <span class="b">Filtros</span> → «Tráfico en vivo» puedes elegir qué tipos ver (comerciales, aviación general, planeadores/ULM/parapentes, helicópteros,
+militares, globos y drones), si se ven las que están <b>en tierra</b>, qué fuentes usar y una altura máxima («solo por debajo de» 3.000 ft, 5.000 ft, FL100 o FL195),
+muy útil para quitarte de encima los reactores en crucero. La barra de abajo del mapa dice cuántas aeronaves se ven y de dónde vienen.</p>
+<h3 id="avisos">Mi avión y avisos de tráfico cercano</h3>
+<p>En <span class="b">modo vuelo</span> y con el <span class="b">Tráfico</span> encendido, tu avión sale en negro en el centro, rodeado de dos anillos
+(1 NM en rojo y 3 NM en ámbar), y la app vigila el tráfico de alrededor cada segundo. Para cada aeronave calcula la distancia, la diferencia
+de altura con la tuya (altitud GPS) y por dónde pasará en los próximos 2 minutos si las dos seguís igual:</p>
+<ul>
+  <li><b>Aviso ámbar</b>: a menos de 3 NM y de 1.000 ft, o que va a pasar a menos de 1 NM en los próximos 2 minutos.</li>
+  <li><b>Aviso rojo</b>: a menos de 1 NM y de 600 ft, o que va a pasar a menos de 0,5 NM en el próximo minuto.</li>
+</ul>
+<p>Arriba del mapa aparece un cartel como <i>«⚠ Tráfico a las 2 · 1,2 NM · 300 ft por encima ↓ · se acerca: 0,4 NM en 40 s»</i>: la posición
+en horas de reloj respecto a tu rumbo (las 12 es de frente, las 3 a la derecha), la distancia, la altura relativa, si sube o baja,
+y si se acerca o se aleja. La aeronave se marca en el mapa con un círculo ámbar o rojo. Suena un pitido (tres si es rojo) y vibra
+el teléfono; el rojo se repite cada 20 s mientras dure.</p>
+<p><b>Aviso por voz</b>: tras el pitido, una voz dice el aviso más urgente, por ejemplo <i>«Tráfico, tráfico, a las 12, 0 coma 8 millas,
+250 pies por encima, bajando, se acerca»</i> (rojo) o <i>«Tráfico, a las 2, 1 coma 2 millas, a tu altura»</i> (ámbar). Se oye por los
+auriculares o el intercomunicador si el teléfono está conectado a ellos. En la APK usa el motor de voz del teléfono: si no habla,
+en Ajustes de Android → «Salida de texto a voz» elige un motor (por ejemplo, el de Google) e instala la voz en español. En la web usa la voz
+del navegador.</p>
+<p><span class="b">Silenciar 5 min</span> calla el pitido y la voz, y en Filtros → «Tráfico en vivo» puedes quitar el pitido, la voz
+(«🗣 Aviso por voz») o los avisos.</p>
+<p><b>Mi avión</b> (en Filtros → «Tráfico en vivo»): escribe la matrícula, el indicativo o el código ICAO de 6 cifras de tu transpondedor o FLARM.
+Así tu propio avión no sale como tráfico ni te avisa de ti mismo. Si no lo pones, la app descarta la aeronave que va pegada a ti con tu mismo
+rumbo y velocidad. Con el GPS apagado (por ejemplo, si alguien te sigue desde tierra), tu avión sale en negro con el rótulo «Mi avión».</p>
+<p>Con el GPS encendido el tráfico se pide cada 5 segundos, centrado en tu avión (al menos 25 NM alrededor).</p>
+<h3 id="trafperfil">El tráfico en el perfil vertical</h3>
+<p>Con el <span class="b">Tráfico</span> encendido, el perfil vertical de la ruta muestra también las aeronaves que vuelan <b>ahora</b> a menos de 5 NM de la ruta,
+a su altitud y en el punto de la ruta que les queda al lado: una silueta de lado, con el morro hacia donde va (hacia la derecha, en tu mismo sentido; hacia la izquierda, de vuelta encontrada), y vista de frente si cruza la ruta. También salen en el <b>mini perfil</b> y en el de la cabina, con su altitud. Pasa el ratón (o toca) para ver
+a cuántas millas de la ruta está y a qué lado. Se actualiza solo cada pocos segundos. Ojo: es la posición de ahora, no la que tendrán cuando tú pases por ahí.</p>
+<p class="warn">Es <b>orientativo y llega con unos segundos de retraso</b>. Muchas aeronaves ligeras no emiten ni ADS-B ni FLARM y no salen. No sustituye la vigilancia exterior,
+el servicio de información de vuelo ni un sistema anticolisión.</p>
+
+<h2 id="corregir">15. Corregir datos o añadir un campo</h2>
+<p>Los datos los mejoran los pilotos. En la ficha de un campo, <span class="b">Proponer una corrección</span> abre un formulario con los datos
+actuales: cambia lo que esté mal (nombre, coordenadas, elevación, frecuencias, teléfono, web, notas…) y envíalo. Para un campo que
+falta, usa <span class="b">Añadir un campo que falta</span> al final de la lista; puedes marcar su posición tocando el mapa.</p>
+<p>La propuesta se envía al repositorio del proyecto en GitHub (o se copia como texto si no tienes cuenta) y, una vez revisada, se incorpora a la app.</p>
+
+<h2 id="datos">16. De dónde salen los datos</h2>
+<table>
+  <tr><th>Dato</th><th>Fuente</th><th>Actualización</th></tr>
+  <tr><td>Campos, pistas, frecuencias</td><td>OurAirports, openAIP, OpenStreetMap, ENAIRE (AIP, solo España) y correcciones de los pilotos</td><td>Cada ciclo AIRAC (28 días)</td></tr>
+  <tr><td>Espacios aéreos</td><td>openAIP</td><td>Cada ciclo AIRAC</td></tr>
+  <tr><td>Rutas y puntos VFR, zonas de actividades</td><td>ENAIRE (INSIGNIA, AIP ENR 5.5); en Portugal y Francia, puntos VFR de openAIP</td><td>Cada ciclo AIRAC</td></tr>
+  <tr><td>METAR y TAF</td><td>AEMET, IPMA y Météo-France (vía NOAA)</td><td>Cada 30 minutos</td></tr>
+  <tr><td>NOTAM con zona</td><td>ENAIRE (servicio público de NOTAM del mapa de drones)</td><td>Al momento, cada 10 minutos</td></tr>
+  <tr><td>Viento y nubes en ruta, previsión, capa convectiva, relieve</td><td>Open-Meteo</td><td>Al momento</td></tr>
+  <tr><td>Provincias y distritos</td><td>click_that_hood</td><td>—</td></tr>
+  <tr><td>Departamentos de Francia</td><td>IGN Admin Express (Licence Ouverte Etalab), vía france-geojson</td><td>—</td></tr>
+  <tr><td>Tráfico en vivo</td><td>adsb.fi, adsb.lol (ODbL), OpenSky Network, Open Glider Network, SkyLines y SafeSky (con clave propia)</td><td>Cada 10 segundos</td></tr>
+  <tr><td>Buitres</td><td>GBIF y AIP ENR 5.6</td><td>Cada ciclo AIRAC</td></tr>
+  <tr><td>Mapa</td><td>OpenStreetMap</td><td>—</td></tr>
+</table>
+
+<h2 id="problemas">17. Problemas frecuentes</h2>
+<dl>
+  <dt>«Cerca de mí» o el GPS no encuentran mi posición.</dt>
+  <dd>Da permiso de ubicación a la app o al navegador (en Android: <i>Ajustes → Aplicaciones → Pista Libre → Permisos → Ubicación</i>) y activa la ubicación del teléfono. Sin permiso, «Más cercanos» usa el centro del mapa.</dd>
+  <dt>No salen los NOTAM, el viento o el METAR.</dt>
+  <dd>Se descargan al momento: hace falta conexión a internet. Si el servicio no responde, el panel lo indica («no se pudo descargar…»). Vuelve a intentarlo en unos minutos.</dd>
+  <dt>No veo el rumbo y la altitud sobre un tramo.</dt>
+  <dd>En tramos cortos solo aparece al acercar el mapa.</dd>
+  <dt>En el móvil la lista o el panel tapan el mapa.</dt>
+  <dd>Cierra la lista con su ✕ (en el teléfono, arrastra su tirador hacia abajo) y las ventanas con la suya.</dd>
+  <dt>Veo una versión antigua de la app.</dt>
+  <dd>En el navegador, recarga la página (la app se actualiza sola al abrirla con conexión). En Android, instala la última APK encima de la anterior.</dd>
+  <dt>He encontrado un dato mal.</dt>
+  <dd>Usa <span class="b">Proponer una corrección</span> en la ficha del campo (<a href="#corregir">apartado 14</a>).</dd>
+</dl>
+
+<h2 id="glosario">18. Glosario</h2>
+<table>
+  <tr><th>Término</th><th>Significado</th></tr>
+  <tr><td>AGL / AMSL</td><td>Altura sobre el terreno / altitud sobre el nivel del mar.</td></tr>
+  <tr><td>ATZ, CTR, TMA, CTA</td><td>Zona de tránsito de aeródromo, zona de control, área de control terminal, área de control.</td></tr>
+  <tr><td>CAVOK</td><td>Visibilidad de 10 km o más, sin nubes por debajo de 5.000 ft ni cumulonimbos y sin tiempo significativo.</td></tr>
+  <tr><td>Capa convectiva</td><td>Franja de aire con térmicas, desde el suelo hasta cierta altura; donde planean los buitres.</td></tr>
+  <tr><td>FL (nivel de vuelo)</td><td>Altitud en cientos de pies con el altímetro en 1013 hPa (FL065 ≈ 6.500 ft).</td></tr>
+  <tr><td>GS / TAS</td><td>Velocidad sobre el suelo / velocidad verdadera en el aire (la «Velocidad» de la ruta).</td></tr>
+  <tr><td>METAR / TAF</td><td>Observación meteorológica del aeródromo / previsión del aeródromo.</td></tr>
+  <tr><td>NOTAM</td><td>Aviso a los navegantes aéreos: restricciones temporales, zonas activas, cambios en aeródromos.</td></tr>
+  <tr><td>PIB</td><td>Boletín de información previa al vuelo con los NOTAM oficiales (ENAIRE).</td></tr>
+  <tr><td>QNH</td><td>Presión que, puesta en el altímetro, hace que marque la altitud sobre el nivel del mar.</td></tr>
+  <tr><td>Rumbo verdadero / magnético</td><td>Respecto al norte geográfico / respecto al norte de la brújula (difieren en la declinación).</td></tr>
+  <tr><td>TRA, R, D, P</td><td>Zona temporalmente reservada, restringida, peligrosa, prohibida.</td></tr>
+  <tr><td>VFR, MVFR, IFR, LIFR</td><td>Categorías meteorológicas: buenas para el vuelo visual, marginales, instrumentales, muy malas.</td></tr>
+  <tr><td>WCA</td><td>Ángulo de corrección de deriva: lo que hay que «meter morro» al viento para mantener el rumbo.</td></tr>
+</table>
+
+<p class="top"><a href="#">↑ Volver al principio</a> · <a href="./">Volver a la app</a></p>
+</main>
+<footer>Pista Libre · campos de vuelo de España, Portugal y Francia · prototipo no apto para la navegación · código y sugerencias en
+<a href="https://github.com/ahidalgo1961/pista-libre">github.com/ahidalgo1961/pista-libre</a></footer>
+</body>
+</html>

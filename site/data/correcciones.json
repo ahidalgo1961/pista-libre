@@ -1,0 +1,42 @@
+{
+ "_info": "Correcciones aprobadas de la comunidad. Se aplican encima de aerodromos.json. 'campos' por id; 'nuevos' para campos que no están en OurAirports.",
+ "campos": {
+  "LERM": {
+   "ulm": true,
+   "tel": "614128544",
+   "rev": "2026-12-22",
+   "cir": {
+    "lados": {
+     "01": "I",
+     "19": "D"
+    },
+    "alt": 700,
+    "cruce": 1000,
+    "src": "aterriza.org (no es oficial): circuito siempre al oeste del campo"
+   }
+  },
+  "ES-0158": {
+   "comb": [
+    "mogas"
+   ],
+   "combs": "aterriza.org (no es oficial), visto el 22-12-2026",
+   "combt": "Gasolinera con MOGAS 98."
+  },
+  "ES-0204": {
+   "comb": [
+    "mogas"
+   ],
+   "combs": "aterriza.org (no es oficial), visto el 22-12-2026",
+   "combt": "Gasolina 95. Entre semana, llamar un día antes."
+  },
+  "ES-0238": {
+   "comb": [
+    "mogas",
+    "avgas"
+   ],
+   "combs": "ENAIRE y aterriza.org (no es oficial), visto el 22-12-2026",
+   "combt": "MOGAS (95 sin plomo) y AVGAS. Avisar previamente de la necesidad de repostar."
+  }
+ },
+ "nuevos": []
+}

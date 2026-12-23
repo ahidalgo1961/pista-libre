@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pista Libre · Campos de vuelo de España, Portugal y Francia</title>
+<meta name="claude:search" content="Mapa interactivo de aeródromos, campos de vuelo de ultraligero (ULM), aeropuertos y helipuertos de España, Portugal y Francia, en el estilo de una carta aeronáutica VFR. Se busca por nombre, código OACI, provincia, distrito o departamento, se filtra por país, tipo, superficie y longitud de pista, y cada campo tiene una ficha con pistas, frecuencias y coordenadas.">
+<meta name="theme-color" content="#123a73">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css?v=2006">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="v2.css?v=2006">
+</head>
+<body>
+<header id="top">
+  <div class="brand">
+    <img class="logo" src="icon.svg" alt="" width="34" height="34">
+    <div><h1>Pista Libre <a class="ver" href="novedades.html" title="Tu versión: ver las novedades"></a> <span class="h1c">Campos de vuelo de España, Portugal y Francia</span></h1><p id="count">Cargando datos…</p></div>
+  </div>
+  <button id="hdrQ" type="button" class="hbtn" aria-label="Buscar un campo" title="Buscar un campo">🔍</button>
+  <button id="hdrMas" type="button" class="hbtn" aria-expanded="true" aria-label="Más opciones: buscador, manual, cerca de mí" title="Más opciones">▴</button>
+  <label class="search"><span class="sr">Buscar</span>
+    <input id="q" type="search" placeholder="Nombre, OACI, municipio, provincia, distrito o departamento" autocomplete="off">
+  </label>
+  <button id="filtersBtn" class="btn ghost" aria-expanded="false" aria-controls="filters">Filtros</button>
+  <a id="manualBtn" class="btn ghost" href="manual.html" title="Manual de uso: cómo funciona cada cosa">Manual</a>
+</header>
+
+<section id="filters" hidden>
+  <fieldset><legend>Países</legend><div id="paises" class="chips"></div></fieldset>
+  <fieldset><legend>Tipo</legend><div id="cats" class="chips"></div></fieldset>
+  <fieldset><legend>Zonas de actividades (AIP ENR 5.5)</legend><div id="acts" class="chips"></div></fieldset>
+  <fieldset><legend>Espacios aéreos (openAIP)</legend><div id="esp" class="chips"></div>
+    <div class="esprow"><button type="button" id="espAll" class="btn ghost small">Todos / ninguno</button><label>Solo los que empiezan por debajo de <select id="espAlt"></select></label>
+      <button type="button" id="rvfr" class="btn ghost small rvfrbtn" aria-pressed="true">Rutas VFR (ENAIRE)</button>
+      <button type="button" id="vfrpts" class="btn ghost small rvfrbtn vfrptsbtn" aria-pressed="true">Puntos de notificación VFR (en modo ruta)</button></div></fieldset>
+  <fieldset><legend>Mapa</legend><div class="chips"><button type="button" class="chip minitgl" aria-pressed="true" title="Perfil vertical pequeño de la ruta al pie del mapa">📈 Mini perfil de la ruta al pie del mapa</button></div></fieldset>
+  <fieldset><legend>Tráfico en vivo (otras aeronaves)</legend><div id="trf"></div></fieldset>
+  <fieldset><legend>Buitres (las dos primeras son los botones del mapa; desmarca todo para quitarlo)</legend><div id="birds" class="chips"></div></fieldset>
+  <fieldset><legend>Combustible: resalta los campos que lo tienen</legend><div id="combs" class="chips"></div></fieldset>
+  <fieldset><legend>Superficie</legend><div id="sfcs" class="chips"></div></fieldset>
+  <label>Pista mínima <output id="lenOut">cualquiera</output>
+    <input id="minLen" type="range" min="0" max="2000" step="100" value="0"></label>
+  <label>Provincia, distrito o departamento <select id="prov"><option value="">Todas</option></select></label>
+  <label class="check"><input id="onlyFq" type="checkbox"> Con frecuencia publicada</label>
+  <label class="check"><input id="onlyFav" type="checkbox"> Solo favoritos</label>
+  <button id="reset" class="btn ghost">Quitar filtros</button>
+  <button type="button" id="filtersClose" class="btn small fclose">Cerrar filtros y ver el mapa</button>
+</section>
+
+<main>
+  <div id="map" role="application" aria-label="Mapa de campos de vuelo"></div>
+  <aside id="panel">
+    <div id="listView">
+      <div class="listHead"><strong id="listTitle">Campos</strong>
+        <select id="sort" aria-label="Ordenar"><option value="n">Por nombre</option><option value="len">Por pista más larga</option><option value="near" id="nearOpt">Más cercanos</option></select>
+        <button type="button" id="listHide" class="btn ghost small" title="Cerrar la lista" aria-label="Cerrar la lista">✕</button>
+      </div>
+      <ol id="list"></ol>
+      <div class="addBox"><p><b>Buitres en ruta:</b> mantén pulsado cualquier punto del mapa fuera de un campo para ver la presencia de buitres y la altura de las térmicas allí.</p><p>¿Falta algún campo o hay un dato mal? Los pilotos podéis proponer cambios.</p>
+        <button id="addField" class="btn ghost small">Añadir un campo que falta</button></div>
+    </div>
+    <article id="detail" hidden></article>
+  </aside>
+</main>
+
+<div id="pickBar" class="pickBar" hidden>Toca el mapa en el centro de la pista
+  <button id="pickCancel" class="btn ghost small">Cancelar</button></div>
+
+<dialog id="fixDlg" aria-labelledby="fixTitle">
+  <form id="fixForm" novalidate>
+    <div class="dlgHead"><h2 id="fixTitle">Proponer una corrección</h2>
+      <button type="button" id="fixClose" class="btn ghost small" aria-label="Cerrar">Cerrar</button></div>
+
+    <div id="fixEdit">
+      <label id="f_kindRow">¿Qué quieres hacer?
+        <select id="f_kind">
+          <option value="corregir">Corregir o completar datos</option>
+          <option value="cerrado">Avisar de que el campo está cerrado</option>
+          <option value="nuevo">Añadir un campo nuevo</option>
+        </select></label>
+
+      <fieldset class="data"><legend>Identificación</legend>
+        <div class="grid">
+          <label class="wide">Nombre<input id="f_n" maxlength="80" autocomplete="off"></label>
+          <label>Código OACI<input id="f_icao" maxlength="4" placeholder="Si tiene" autocapitalize="characters"></label>
+          <label>Municipio<input id="f_mun" maxlength="60"></label>
+          <label>Latitud<input id="f_lat" inputmode="decimal" placeholder="40,45120" title="Grados decimales (40,4512 o 40.4512) o grados, minutos y segundos (40°27'04&quot;N)"></label>
+          <label>Longitud<input id="f_lon" inputmode="decimal" placeholder="-3,70210" title="Grados decimales (-3,7021: negativo al oeste) o grados, minutos y segundos (3°42'08&quot;W)"></label>
+          <label>Elevación (m)<input id="f_elev" type="number" inputmode="numeric"></label>
+          <div class="pickWrap"><button type="button" id="f_pick" class="btn ghost small">Marcar en el mapa</button></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="data"><legend>Pistas</legend>
+        <div id="f_rws"></div>
+        <button type="button" id="f_addRw" class="btn ghost small">Añadir otra pista</button>
+      </fieldset>
+
+      <fieldset class="data"><legend>Operación</legend>
+        <div class="grid">
+          <label>Indicativo radio<input id="f_fqd" maxlength="40" placeholder="Radio Campo"></label>
+          <label>Frecuencia (MHz)<input id="f_fq" inputmode="decimal" placeholder="123,500"></label>
+          <label>Admite ultraligeros<select id="f_ulm"><option value="">No lo sé</option><option>sí</option><option>no</option></select></label>
+          <label>Permiso previo<select id="f_perm"><option value="">No lo sé</option><option value="No hace falta">No hace falta</option><option value="Sí, avisar antes">Sí, avisar antes</option><option value="Solo socios o autorizados">Solo socios o autorizados</option></select></label>
+          <label>Combustible en el campo<select id="f_comb"><option value="">No lo sé</option><option>No hay</option><option>MOGAS</option><option>AVGAS</option><option>MOGAS y AVGAS</option><option>MOGAS, AVGAS y Jet A-1</option><option>AVGAS y Jet A-1</option><option>Otro (dilo en las notas)</option></select></label>
+          <label>Teléfono o contacto del campo<input id="f_tel" maxlength="80"></label>
+          <label>Web<input id="f_web" type="url" maxlength="200" placeholder="https://"></label>
+          <label class="wide">Notas para otros pilotos<textarea id="f_notas" rows="3" maxlength="600" placeholder="Circuito, obstáculos, horario, combustible, estado de la pista…"></textarea></label>
+        </div>
+      </fieldset>
+
+      <fieldset><legend>Sobre ti</legend>
+        <div class="grid">
+          <label>Tu relación con el campo<select id="f_quien"><option value="">Elige…</option><option>Gestor o propietario del campo</option><option>Piloto que vuela allí a menudo</option><option>He aterrizado allí</option><option>Lo sé por otra fuente</option></select></label>
+          <label>Tu nombre o indicativo (opcional)<input id="f_firma" maxlength="60"></label>
+          <label class="wide">¿Cómo lo sabes? (opcional)<input id="f_fuente" maxlength="200" placeholder="Visita en noviembre de 2026, web del club…"></label>
+        </div>
+      </fieldset>
+
+      <ul id="fixErr" class="err" hidden></ul>
+      <div class="dlgFoot"><button class="btn">Revisar y enviar</button></div>
+    </div>
+
+    <div id="fixDone" hidden>
+      <p>Tu propuesta está lista. Se envía como aviso al repositorio público del proyecto, donde se revisa antes de incorporarla al mapa.</p>
+      <div class="actions">
+        <a id="fixGh" class="btn" href="#" target="_blank" rel="noopener">Enviar en GitHub</a>
+        <button type="button" id="fixCopy" class="btn ghost">Copiar texto</button>
+      </div>
+      <p class="hint">Para enviar hace falta una cuenta gratuita de GitHub. Si no la tienes, pulsa «Copiar texto» y mándalo por correo o WhatsApp al responsable del proyecto.</p>
+      <p id="fixLong" class="hint" hidden>La propuesta es larga: GitHub abrirá el formulario solo con el título. Pulsa antes «Copiar texto» y pégalo en la descripción.</p>
+      <details><summary>Ver el texto</summary><pre id="fixPreview"></pre></details>
+      <div class="dlgFoot"><button type="button" id="fixBack" class="btn ghost">Volver a editar</button>
+        <button type="button" id="fixClose2" class="btn ghost">Cerrar</button></div>
+    </div>
+  </form>
+</dialog>
+
+<footer><details><summary><strong>Prototipo, no apto para navegación</strong> · Fuentes y licencias</summary><a href="manual.html">Manual de uso</a> · <a href="https://github.com/ahidalgo1961/pista-libre/releases/latest/download/pista-libre.apk">Descargar la app para Android (APK)</a>. Confirma siempre con el aeródromo, el AIP de ENAIRE y los NOTAM antes de volar.<br>Datos: <a href="https://ourairports.com/" target="_blank" rel="noopener">OurAirports</a> (dominio público) · <a href="https://www.openaip.net/" target="_blank" rel="noopener">openAIP</a> (CC BY-NC 4.0) · © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) · ENAIRE (AIP España) · METAR/TAF de AEMET, IPMA y Météo-France vía NOAA · Tráfico en vivo: <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a>, <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> (ODbL), <a href="https://opensky-network.org" target="_blank" rel="noopener">OpenSky Network</a> y <a href="https://www.glidernet.org" target="_blank" rel="noopener">Open Glider Network</a> · Observaciones de buitres: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a> · Previsión: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · Límites de provincias y distritos: click_that_hood; departamentos de Francia: IGN Admin Express (Licence Ouverte Etalab) vía france-geojson. Vista 3D del simulador: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3) y relieve de <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a> (AWS Open Data; fuentes SRTM, GMTED, ETOPO1, NED y otras); ortofoto <a href="https://pnoa.ign.es/" target="_blank" rel="noopener">PNOA</a> © Instituto Geográfico Nacional (CC BY 4.0). Ángel de la guarda: IA de <a href="https://www.anthropic.com/" target="_blank" rel="noopener">Anthropic</a> (Claude) con tu propia clave, mediante su librería oficial para JavaScript (Apache 2.0). <span id="gen"></span></details></footer>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js?v=2006"></script>
+<script src="unidades.js?v=2006"></script>
+<script src="iconos.js?v=2006"></script>
+<script src="voz.js?v=2006"></script>
+<script src="form.js?v=2006"></script>
+<script src="wxdec.js?v=2006"></script>
+<script src="meteo.js?v=2006"></script>
+<script src="cuando.js?v=2006"></script>
+<script src="techos.js?v=2006"></script>
+<script src="espacios.js?v=2006"></script>
+<script src="ruta.js?v=2006"></script>
+<script src="puntos.js?v=2006"></script>
+<script src="vientos.js?v=2006"></script>
+<script src="perfil.js?v=2006"></script>
+<script src="rutasvfr.js?v=2006"></script>
+<script src="aeronaves.js?v=2006"></script>
+<script src="gps.js?v=2006"></script>
+<script src="notam.js?v=2006"></script>
+<script src="trafico.js?v=2006"></script>
+<script src="meteomapa.js?v=2006"></script>
+<script src="vuelos.js?v=2006"></script>
+<script src="alternos.js?v=2006"></script>
+<script src="relojes.js?v=2006"></script>
+<script src="fichas.js?v=2006"></script>
+<script src="grafica.js?v=2006"></script>
+<script src="sol.js?v=2006"></script>
+<script src="nubes.js?v=2006"></script>
+<script src="espacios3d.js?v=2006"></script>
+<script src="manga.js?v=2006"></script>
+<script src="planeo.js?v=2006"></script>
+<script src="listas.js?v=2006"></script>
+<script src="juntos.js?v=2006"></script>
+<script src="buitres3d.js?v=2006"></script>
+<script src="motor.js?v=2006"></script>
+<script src="pista.js?v=2006"></script>
+<script src="vista.js?v=2006"></script>
+<script src="espejo.js?v=2006"></script>
+<script src="rutasim.js?v=2006"></script>
+<script src="simwin.js?v=2006"></script>
+<script src="radio.js?v=2006"></script>
+<script src="radioesc.js?v=2006"></script>
+<script src="radioia.js?v=2006"></script>
+<script src="angel.js?v=2006"></script>
+<script src="aipilot.js?v=2006"></script>
+<script src="trafsim.js?v=2006"></script>
+<script src="modos.js?v=2006"></script>
+</body>
+</html>
