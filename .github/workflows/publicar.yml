@@ -1,0 +1,85 @@
+name: Publicar la web y la APK
+# Lo empuja el repositorio del código (privado) con la web ya construida en app/.
+# Aquí se publica GitHub Pages con app/, se refrescan METAR/TAF y la meteo cada 30 minutos (scripts/fetch_*.py),
+# y se publica la APK como versión «app» para que
+# https://github.com/ahidalgo1961/pista-libre/releases/latest/download/pista-libre.apk lleve siempre a la última.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'   # METAR/TAF cada 30 minutos
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.intento.outputs.page_url || steps.otra.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: METAR y TAF
+        # Si aviationweather.gov falla (pasa: 504 el 23/12/2026 a las 08:17 UTC), se vuelve a publicar el metar.json que ya
+        # estaba en la web: sin esto, la web se quedaba sin METAR (404) hasta la siguiente vuelta. Cada METAR lleva su hora,
+        # así que el piloto ve que es de antes. Si no hay ni el nuevo ni el anterior, el paso falla y se ve en Actions.
+        run: |
+          python3 scripts/fetch_metar.py && exit 0
+          echo "::warning::fetch_metar.py ha fallado: se vuelve a publicar el metar.json anterior"
+          curl -sf https://ahidalgo1961.github.io/pista-libre/data/metar.json -o app/data/metar.json
+        continue-on-error: true
+      - name: Meteo prevista y techo de las térmicas (cada 3 horas, una sola petición a Open-Meteo)
+        continue-on-error: true
+        run: |
+          # Se reutilizan los ficheros publicados si tienen menos de 3 horas, para no gastar llamadas a Open-Meteo.
+          curl -sf https://ahidalgo1961.github.io/pista-libre/data/techos.json -o app/data/techos.json || true
+          curl -sf https://ahidalgo1961.github.io/pista-libre/data/meteo.json -o app/data/meteo.json || true
+          edad=$(python3 -c "import json,datetime as d;m=json.load(open('app/data/meteo.json'));assert m.get('v')==2;g=m['generado'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.strptime(g,'%Y-%m-%dT%H:%MZ').replace(tzinfo=d.timezone.utc)).total_seconds()//60))" 2>/dev/null || echo 9999)
+          echo "Edad de meteo.json: $edad min"
+          if [ "$edad" -ge 170 ]; then
+            cp app/data/techos.json /tmp/techos.json 2>/dev/null || true; cp app/data/meteo.json /tmp/meteo.json 2>/dev/null || true
+            python3 scripts/fetch_meteo.py || { cp /tmp/techos.json app/data/techos.json 2>/dev/null; cp /tmp/meteo.json app/data/meteo.json 2>/dev/null; true; }
+          fi
+      - name: Cámaras de tráfico de la DGT (una vez al día)
+        # Solo la lista (dónde está cada una); las fotos las pide la app a la DGT. Si la DGT falla, se vuelve a publicar la última lista buena.
+        continue-on-error: true
+        run: |
+          curl -sf https://ahidalgo1961.github.io/pista-libre/data/camaras.json -o app/data/camaras.json || rm -f app/data/camaras.json
+          edad=$(python3 -c "import json,datetime as d;g=json.load(open('app/data/camaras.json'))['generado'];print(int((d.datetime.now(d.timezone.utc)-d.datetime.strptime(g,'%Y-%m-%dT%H:%MZ').replace(tzinfo=d.timezone.utc)).total_seconds()//3600))" 2>/dev/null || echo 9999)
+          echo "Edad de camaras.json: $edad h"
+          if [ "$edad" -ge 24 ]; then python3 scripts/fetch_camaras.py || { echo "::warning::fetch_camaras.py ha fallado: sigue la lista anterior, si la hay"; test -s app/data/camaras.json; }; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+      # GitHub falla a veces al publicar: un segundo intento antes de darlo por malo
+      - id: intento
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar antes del segundo intento
+        if: steps.intento.outcome == 'failure'
+        run: sleep 45
+      - id: otra
+        if: steps.intento.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: APK como versión de GitHub (solo si ha cambiado)
+        # Aunque falle GitHub Pages (24/12/2026: dos veces «No artifacts named github-pages»), la APK se sube igual
+        # También en la vuelta de cada 30 minutos: si llega justo detrás de una publicación, GitHub cancela la que esperaba (25/12/2026, v2.48) y la APK
+        # se quedaba en la versión anterior con la web ya anunciando la nueva. Si la APK no ha cambiado, no hace nada
+        if: ${{ !cancelled() && hashFiles('app/pista-libre.apk') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd app
+          gh release view app >/dev/null 2>&1 || gh release create app --target main --latest \
+            --title "App para Android" --notes "Última APK de Pista Libre. Se instala encima de la anterior (se conservan rutas y favoritos)."
+          publicada=$(gh release download app -p apk-version.json -O - 2>/dev/null || true)
+          if [ "$publicada" = "$(cat apk-version.json 2>/dev/null)" ] && [ -n "$publicada" ]; then echo "La APK publicada ya es esta: $publicada"; exit 0; fi
+          cp pista-libre.apk campos-de-vuelo.apk   # nombre antiguo, para los enlaces que ya circulan
+          gh release upload app pista-libre.apk campos-de-vuelo.apk apk-version.json --clobber
+          echo "APK publicada: $(cat apk-version.json)"

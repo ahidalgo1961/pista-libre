@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="pl-c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2752"/><stop offset=".6" stop-color="#2160a8"/><stop offset=".6" stop-color="#0b1f40"/><stop offset="1" stop-color="#071530"/>
+    </linearGradient>
+    <radialGradient id="pl-s" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff9f00"/></radialGradient>
+    <linearGradient id="pl-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6da"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+    <clipPath id="pl-h"><rect width="512" height="307"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#pl-c)"/>
+  <circle cx="256" cy="307" r="70" fill="url(#pl-s)" clip-path="url(#pl-h)"/>
+  <path d="M0 307h512" stroke="#ffc21a" stroke-width="3" opacity=".55"/>
+  <path d="M240 307h32l100 205H140z" fill="url(#pl-p)"/>
+  <path d="M254.5 322h3v16h-3zM253.5 354h5v24h-5zM252.5 398h7v32h-7zM251 452h10v46h-10z" fill="#0b1f40"/>
+  <g transform="translate(338 146) rotate(-20) scale(1.05)" fill="#fff">
+    <path d="M-60 0c0-5.5 5-8.5 13-8.5h84c13 0 25 3.8 33 8.5-8 4.7-20 8.5-33 8.5h-84c-8 0-13-3-13-8.5z"/>
+    <path d="M-6-7h34l-46-56h-17zM-6 7h34l-46 56h-17zM-50-6h13l-19-24h-10zM-50 6h13l-19 24h-10z"/>
+  </g>
+</svg>
