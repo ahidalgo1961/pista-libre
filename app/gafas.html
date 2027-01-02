@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pista Libre · Vista para gafas</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/* 600×600, fondo negro: en unas gafas de pantalla aditiva el negro no se ve, solo lo pintado. Todo en unidades de la caja (--u = 1/600 del lado) */
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{display:grid;place-items:center;font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+#v{--u:calc(min(100vw,100vh)/600);width:calc(600*var(--u));height:calc(600*var(--u));padding:calc(28*var(--u));display:flex;flex-direction:column;justify-content:space-between}
+[hidden]{display:none!important}
+.l{display:flex;justify-content:space-between;align-items:baseline;gap:calc(16*var(--u));font-size:calc(30*var(--u));font-weight:600;color:#cbd5e1}
+#n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff;font-size:calc(38*var(--u))}#nn{min-width:0}#q{font-size:calc(26*var(--u));font-weight:500}#modo{white-space:nowrap}
+.c{display:flex;align-items:center;gap:calc(30*var(--u))}
+#fl{width:calc(180*var(--u));height:calc(180*var(--u));flex:none;color:#fff}.ruta #fl{color:#ff5a00}
+.g{font-size:calc(116*var(--u));line-height:1;font-weight:700;white-space:nowrap}.g small{font-size:calc(40*var(--u));font-weight:600;color:#cbd5e1}.g+.g{margin-top:calc(14*var(--u));font-size:calc(84*var(--u))}
+#t{border-top:calc(3*var(--u)) solid #475569;padding-top:calc(18*var(--u))}
+#tn{font-size:calc(30*var(--u));font-weight:600;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#td{font-size:calc(46*var(--u));font-weight:700;margin-top:calc(6*var(--u));white-space:nowrap}
+.ambar #td{color:#fbbf24}.roja #td{color:#f87171}#td.txt{font-size:calc(34*var(--u));white-space:normal}
+#av{margin:auto;text-align:center;font-size:calc(44*var(--u));font-weight:700;line-height:1.3;color:#fbbf24}#av small{display:block;margin-top:calc(16*var(--u));font-size:calc(28*var(--u));font-weight:500;color:#cbd5e1}
+</style>
+</head>
+<body>
+<main id="v">
+  <div id="av" role="alert">Buscando datos…</div>
+  <div class="l" data-x><div id="nn"><div id="n"></div><div id="q"></div></div><span id="modo"></span></div>
+  <div class="c" data-x><svg id="fl" viewBox="-50 -50 100 100" role="img" aria-label="Hacia dónde queda el punto"><path id="fp" d="M0-46 32 40 0 22-32 40Z" fill="currentColor"/></svg>
+    <div><div class="g" id="r"></div><div class="g" id="d"></div></div></div>
+  <div id="t" data-x><div id="tn"></div><div id="td"></div></div>
+</main>
+<script>
+// Dos fuentes: la app abierta en el mismo navegador (gafas.js, con su ruta, su simulador y su tráfico) o, si no contesta, el GPS de este aparato:
+// entonces solo el campo más próximo, o el de ?campo=LERM, y sin tráfico, y lo dice. Un dato viejo no se enseña: se quita y se avisa.
+const $ = i => document.getElementById(i), R = Math.PI / 180, VIEJO = 5000, GPSV = 10000;
+const n1 = v => v.toLocaleString('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1}), mil = v => v.toLocaleString('es-ES', {useGrouping: 'always'});
+const p3 = v => String(Math.round(v) % 360 || 360).padStart(3, '0');
+let app = null, gps = null, gpsMal = '', campos = null, camposMal = false, pideGps = false; const nace = Date.now(), quiere = (new URLSearchParams(location.search).get('campo') || '').toUpperCase();
+const canal = window.BroadcastChannel ? new BroadcastChannel('pistalibre-gafas') : null;
+if (canal) canal.onmessage = e => { if (e.data?.de === 'app') { app = e.data; pinta(); } };
+const hola = () => canal?.postMessage({de: 'vista'}); hola(); setInterval(hola, 2000);
+function solo() {      // sin la app: el GPS y los campos
+  if (pideGps) return; pideGps = true;
+  if (!navigator.geolocation) { gpsMal = 'Este aparato no da la posición'; return; }
+  navigator.geolocation.watchPosition(e => { gps = e; gpsMal = ''; pinta(); }, e => { gpsMal = e.code === 1 ? 'Sin permiso para usar la posición' : 'Sin señal de GPS'; pinta(); }, {enableHighAccuracy: true, maximumAge: 1000});
+  fetch('data/aerodromos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { campos = d.aerodromos; pinta(); }, () => { camposMal = true; pinta(); });
+}
+function dyb(a, b) {
+  const p = a.lat * R, q = b.lat * R, l = (b.lon - a.lon) * R, h = Math.sin((q - p) / 2) ** 2 + Math.cos(p) * Math.cos(q) * Math.sin(l / 2) ** 2;
+  return {d: 2 * 6371 / 1.852 * Math.asin(Math.sqrt(h)), b: (Math.atan2(Math.sin(l) * Math.cos(q), Math.cos(p) * Math.sin(q) - Math.sin(p) * Math.cos(q) * Math.cos(l)) / R + 360) % 360};
+}
+function deGps() {
+  const c = gps.coords, p = {lat: c.latitude, lon: c.longitude}; let L = campos.filter(a => a.c !== 'heli');
+  if (quiere) { L = campos.filter(a => a.icao === quiere || a.id === quiere); if (!L.length) return {falta: true}; }
+  let m = null; for (const a of L) { const x = dyb(p, a); if (!m || x.d < m.d) m = {n: a.icao || a.n, ...x, ruta: false}; }
+  return {trk: c.heading, gs: (c.speed || 0) * 1.94384, dest: m, solo: true};
+}
+function avisa(t, s = '') { $('av').hidden = false; $('av').textContent = t; if (s) $('av').append(Object.assign(document.createElement('small'), {textContent: s})); document.querySelectorAll('[data-x]').forEach(e => e.hidden = true); }
+function pinta() {
+  const ya = Date.now(); let e = null;
+  if (app && ya - app.t < VIEJO) {
+    if (app.error) return avisa('La app ha fallado al dar los datos', 'Mira la caja negra de la app');
+    if (!app.hay) return avisa('Sin vuelo en marcha', 'Entra en Simulador o en Vuelo en Pista Libre');
+    if (!app.pausa && ya - app.tPos > GPSV) return avisa('Posición sin actualizar', 'Los datos se han quitado');
+    e = app;
+  } else if (app) return avisa('Sin datos de Pista Libre', 'La app no contesta. Los datos se han quitado');
+  else {
+    if (ya - nace < 3000) return; solo();
+    if (gpsMal) return avisa(gpsMal); if (camposMal) return avisa('No se han podido cargar los campos');
+    if (!gps || !campos) return avisa('Esperando al GPS…'); if (ya - gps.timestamp > GPSV) return avisa('Posición sin actualizar', 'Los datos se han quitado');
+    e = deGps(); if (e.falta) return avisa(`No encuentro el campo ${quiere}`);
+  }
+  if (!e.dest) return avisa('Sin campos cargados');
+  $('av').hidden = true; document.querySelectorAll('[data-x]').forEach(x => x.hidden = false);
+  const D = e.dest, mueve = e.trk != null && e.gs > 5;
+  $('v').classList.toggle('ruta', D.ruta); $('n').textContent = D.n; $('q').textContent = D.ruta ? 'Punto siguiente' : quiere && e.solo ? 'Campo elegido' : 'Campo más próximo'; $('modo').textContent = e.solo ? 'SOLO GPS' : e.sim ? (e.pausa ? 'SIM · PAUSA' : 'SIM') : 'VUELO';
+  $('fl').style.visibility = mueve ? 'visible' : 'hidden'; if (mueve) $('fp').setAttribute('transform', `rotate(${Math.round(D.b - e.trk)})`);      // (parado no se sabe hacia dónde se mira: sin flecha)
+  $('r').textContent = `${p3(D.b)}°`; $('d').innerHTML = `${n1(D.d)} <small>NM</small>`;
+  const T = e.traf, a = T?.mas; $('t').className = a?.nivel || ''; $('td').classList.toggle('txt', !a);
+  if (!a) { $('tn').textContent = 'Tráfico'; $('td').textContent = e.solo ? 'Sin tráfico: solo con la app' : T.on ? 'Ninguno recibido a menos de 10 NM y 3.000 ft' : 'Tráfico apagado en la app'; return; }
+  const h = mueve ? `${Math.round(((a.b - e.trk + 360) % 360) / 30) % 12 || 12} h` : `${p3(a.b)}°`, v = a.dv == null ? 'alt. ?' : `${a.dv < 0 ? '−' : '+'}${mil(Math.round(Math.abs(a.dv) / 100) * 100)} ft`;
+  $('tn').textContent = `Tráfico · ${a.n}${a.edad > 20 ? ` · hace ${a.edad} s` : ''}`; $('td').textContent = `${h} · ${n1(a.d)} NM · ${v}`;
+}
+setInterval(pinta, 1000);
+</script>
+</body>
+</html>

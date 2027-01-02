@@ -1,0 +1,34 @@
+{
+ "_info": "Puntos de notificación añadidos por pilotos (no son de ENAIRE). Mismo formato que puntos.json. k: o obligatorio, p a petición, l de referencia.",
+ "fuente": "Fichas de los campos y pilotos",
+ "items": [
+  {
+   "n": "W",
+   "nom": "Matarrubia",
+   "k": "o",
+   "ad": [
+    "LERM"
+   ],
+   "lat": 40.86472,
+   "lon": -3.29167,
+   "el": null,
+   "obs": "Colina Las Peñas, al sur de Matarrubia",
+   "src": "aterriza.org (no es de ENAIRE)",
+   "id": "vfr:LERM:W:40.865,-3.292"
+  },
+  {
+   "n": "NE",
+   "nom": "Puebla de Beleña",
+   "k": "o",
+   "ad": [
+    "LERM"
+   ],
+   "lat": 40.88667,
+   "lon": -3.22,
+   "el": null,
+   "obs": "Carretera de circunvalación, al sur de Puebla de Beleña",
+   "src": "aterriza.org (no es de ENAIRE)",
+   "id": "vfr:LERM:NE:40.887,-3.220"
+  }
+ ]
+}

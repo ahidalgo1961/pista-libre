@@ -1,0 +1,17 @@
+{"nota": "Cámaras de los propios campos. t: img = foto por https; mjpg = cámara antigua por http, la foto la saca la app de Android (CamaraPlugin) y su dirección ha de estar también en network_security_config.xml; marco = visor del directo, pensado para incrustar; pag = solo se puede ver en su página. p = página del dueño. vista = el día en que se vio la imagen; sin ella, la dirección la publica el propio campo pero no se ha podido abrir aquí. Lo que da error se quita.",
+ "campos": {
+  "ES-0051": [{"n": "Aeroclub de Binéfar", "t": "img", "u": "https://www.solarcam.fr/Aeroclub_de_Binefar/last.jpg", "p": "https://www.solarcam.fr/Aeroclub_de_Binefar/", "vista": "2026-12-26"}],
+  "LECN": [{"n": "Aeroclub de Castellón", "t": "img", "u": "https://aeroclubcastellon.com/pujades/output.jpg", "p": "https://aeroclubcastellon.com/meteorologia/", "nota": "El reloj de esta cámara va mal: no te fíes de la hora que pone la foto.", "vista": "2026-12-26"}],
+  "LEMU": [{"n": "Aeródromo de Mutxamel, al sudeste", "t": "img", "u": "https://www.aerodromodemutxamel.es/wp-content/uploads/webcam2.png", "p": "https://www.aerodromodemutxamel.es/informacion-para-el-piloto/"}, {"n": "Aeródromo de Mutxamel, al nordeste", "t": "img", "u": "https://www.aerodromodemutxamel.es/wp-content/uploads/webcam.png", "p": "https://www.aerodromodemutxamel.es/informacion-para-el-piloto/"}],
+  "LECI": [{"n": "Fly-Pyr", "t": "marco", "u": "https://rtsp.me/embed/H5ykd5ha/", "p": "https://www.fly-pyr.es/webcam-aerodromo/", "vista": "2026-12-26"}],
+  "ES-0098": [{"n": "Camp de Vol Prat de la Plana", "t": "pag", "p": "https://www.youtube.com/@campdevolpratdelaplana-moi5448/streams", "vista": "2026-12-26"}],
+  "LEIG": [{"n": "Aeroclub Igualada-Òdena, pista 34", "t": "mjpg", "u": "http://93.115.156.3:91/axis-cgi/mjpg/video.cgi", "p": "https://www.aeroclubigualadaodena.com/"}, {"n": "Aeroclub Igualada-Òdena, pista 16", "t": "mjpg", "u": "http://93.115.156.3:90/axis-cgi/mjpg/video.cgi", "p": "https://www.aeroclubigualadaodena.com/"}],
+  "ES-0132": [{"n": "Campo de Bellvei", "t": "mjpg", "u": "http://alatsaeroclub.ddns.net:85/mjpg/video.mjpg", "p": "https://www.aeroclubigualadaodena.com/"}],
+  "ES-0123": [{"n": "Campo de Tapioles", "t": "mjpg", "u": "http://tapioles.eu:85/mjpg/video.mjpg", "p": "https://www.aeroclubigualadaodena.com/"}],
+  "ES-0115": [{"n": "Campo de Viladamat", "t": "mjpg", "u": "http://camara.viladamat.cloudns.cl:85/mjpg/video.mjpg", "p": "https://www.aeroclubigualadaodena.com/"}],
+  "LPSO": [{"n": "FlyWeather", "t": "pag", "p": "https://www.flyweather.net/station.php?lang=pt&station_id=37", "vista": "2026-12-26"}],
+  "PT-0021": [{"n": "FlyWeather", "t": "pag", "p": "https://www.flyweather.net/station.php?lang=pt&station_id=10", "vista": "2026-12-26"}],
+  "LPJF": [{"n": "FlyWeather", "t": "pag", "p": "https://www.flyweather.net/station.php?lang=pt&station_id=28", "vista": "2026-12-26"}],
+  "LEVE": [{"n": "Windy", "t": "pag", "p": "https://www.windy.com/webcams/1793908018"}],
+  "LPVL": [{"n": "Windy", "t": "pag", "p": "https://www.windy.com/webcams/1793882236"}]
+ }}
